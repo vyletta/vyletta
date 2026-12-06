@@ -241,9 +241,8 @@ def main(argv=None):
                     help="Use repository in the given directory.")
   parser.add_argument("--filter", metavar="REGEX",
                     help=("Only use log entries where the commit message "
-                          "matches the supplied filter regex. Defaults to "
-                          "'^Change-Id:' to suppress local commits."),
-                    default='^Change-Id:')
+                          "matches the supplied filter regex."),
+                    default=None)
 
   args, extras = parser.parse_known_args(argv[1:])
 
