@@ -62,6 +62,12 @@ swiftshader\libGLESv2.dll: %(VersionDir)s\swiftshader\
 MEIPreload\manifest.json: %(VersionDir)s\MEIPreload\
 MEIPreload\preloaded_data.pb: %(VersionDir)s\MEIPreload\
 
+#
+# PepperFlash sub-dir
+#
+PepperFlash\manifest.json: %(VersionDir)s\PepperFlash\
+PepperFlash\pepflashplayer.dll: %(VersionDir)s\PepperFlash\
+
 [HIDPI]
 chrome_200_percent.pak: %(VersionDir)s\
 
