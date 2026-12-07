@@ -46,13 +46,6 @@
         no-set-pref>
     </settings-toggle-button>
 </if><!-- not chromeos -->
-    <settings-toggle-button id="searchSuggestToggle"
-        class="hr"
-        hidden="[[!pageVisibility.searchPrediction]]"
-        pref="{{prefs.search.suggest_enabled}}"
-        label="$i18n{searchSuggestPref}"
-        sub-label="$i18n{searchSuggestPrefDesc}">
-    </settings-toggle-button>
 <if expr="_google_chrome">
 <if expr="chromeos">
     <settings-toggle-button class="hr"

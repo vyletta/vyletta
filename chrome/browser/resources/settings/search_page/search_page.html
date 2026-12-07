@@ -47,6 +47,15 @@
         </extension-controlled-indicator>
       </div>
     </template>
+	
+	<!-- Enable autocomplete -->
+	<settings-toggle-button id="searchSuggestToggle"
+        class="hr"
+        hidden="[[!pageVisibility.searchPrediction]]"
+        pref="{{prefs.search.suggest_enabled}}"
+        label="$i18n{searchSuggestPref}"
+        sub-label="$i18n{searchSuggestPrefDesc}">
+    </settings-toggle-button>
 
     <!-- Manage search engines -->
     <cr-link-row class="hr" id="enginesSubpageTrigger"
