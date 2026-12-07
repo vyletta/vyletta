@@ -5,7 +5,8 @@
 #ifndef CHROME_BROWSER_INTERSTITIALS_ENTERPRISE_UTIL_H_
 #define CHROME_BROWSER_INTERSTITIALS_ENTERPRISE_UTIL_H_
 
-#include "components/safe_browsing/core/db/v4_protocol_manager_util.h"
+#include <string>
+#include "url/gurl.h"
 
 namespace content {
 class WebContents;
@@ -26,8 +27,5 @@ void MaybeTriggerSecurityInterstitialProceededEvent(
     const GURL& page_url,
     const std::string& reason,
     int net_error_code);
-
-std::string GetThreatTypeStringForInterstitial(
-    safe_browsing::SBThreatType threat_type);
 
 #endif  // CHROME_BROWSER_INTERSTITIALS_ENTERPRISE_UTIL_H_

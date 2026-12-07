@@ -39,10 +39,6 @@ group("telemetry_chrome_test") {
     data_deps += [ "//chrome" ]
   }
 
-  if (is_win) {
-    data_deps += [ "//chrome:reorder_imports" ]
-  }
-
   if (is_linux || is_chromeos) {
     data_deps += [ "//third_party/breakpad:dump_syms($host_toolchain)" ]
 

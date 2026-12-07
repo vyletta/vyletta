@@ -39,7 +39,6 @@
 #include "components/policy/core/common/cloud/realtime_reporting_job_configuration.h"
 #include "components/prefs/pref_service.h"
 #include "components/safe_browsing/content/web_ui/safe_browsing_ui.h"
-#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
 #include "components/safe_browsing/core/proto/webprotect.pb.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "content/public/browser/browser_context.h"
@@ -262,6 +261,7 @@ void SafeBrowsingPrivateEventRouter::OnDangerousDownloadOpened(
     event_router_->BroadcastEvent(std::move(extension_event));
   }
 
+#if defined(FULL_SAFE_BROWSING)
   if (!IsRealtimeReportingEnabled())
     return;
 
@@ -293,6 +293,7 @@ void SafeBrowsingPrivateEventRouter::OnDangerousDownloadOpened(
           },
           params.url, params.file_name, params.download_digest_sha256,
           params.user_name, mime_type, content_size));
+#endif // FULL_SAFE_BROWSING
 }
 
 void SafeBrowsingPrivateEventRouter::OnSecurityInterstitialShown(
@@ -320,6 +321,7 @@ void SafeBrowsingPrivateEventRouter::OnSecurityInterstitialShown(
     event_router_->BroadcastEvent(std::move(extension_event));
   }
 
+#if defined(FULL_SAFE_BROWSING)
   if (!IsRealtimeReportingEnabled())
     return;
 
@@ -349,6 +351,7 @@ void SafeBrowsingPrivateEventRouter::OnSecurityInterstitialShown(
           },
           params.url, params.reason, net_error_code, params.user_name,
           event_result));
+#endif // FULL_SAFE_BROWSING
 }
 
 void SafeBrowsingPrivateEventRouter::OnSecurityInterstitialProceeded(
@@ -376,6 +379,7 @@ void SafeBrowsingPrivateEventRouter::OnSecurityInterstitialProceeded(
     event_router_->BroadcastEvent(std::move(extension_event));
   }
 
+#if defined(FULL_SAFE_BROWSING)
   if (!IsRealtimeReportingEnabled())
     return;
 
@@ -397,6 +401,7 @@ void SafeBrowsingPrivateEventRouter::OnSecurityInterstitialProceeded(
             return event;
           },
           params.url, params.reason, net_error_code, params.user_name));
+#endif // FULL_SAFE_BROWSING
 }
 
 void SafeBrowsingPrivateEventRouter::OnAnalysisConnectorResult(
@@ -433,6 +438,7 @@ void SafeBrowsingPrivateEventRouter::OnDangerousDeepScanningResult(
     const std::string& trigger,
     const int64_t content_size,
     safe_browsing::EventResult event_result) {
+#if defined(FULL_SAFE_BROWSING)
   if (!IsRealtimeReportingEnabled())
     return;
 
@@ -470,6 +476,7 @@ void SafeBrowsingPrivateEventRouter::OnDangerousDeepScanningResult(
           },
           url.spec(), file_name, download_digest_sha256, GetProfileUserName(),
           threat_type, mime_type, trigger, content_size, event_result));
+#endif // FULL_SAFE_BROWSING
 }
 
 void SafeBrowsingPrivateEventRouter::OnSensitiveDataEvent(
@@ -481,6 +488,7 @@ void SafeBrowsingPrivateEventRouter::OnSensitiveDataEvent(
     const enterprise_connectors::ContentAnalysisResponse::Result& result,
     const int64_t content_size,
     safe_browsing::EventResult event_result) {
+#if defined(FULL_SAFE_BROWSING)
   if (!IsRealtimeReportingEnabled())
     return;
 
@@ -522,6 +530,7 @@ void SafeBrowsingPrivateEventRouter::OnSensitiveDataEvent(
           result, url.spec(), file_name, download_digest_sha256,
           GetProfileUserName(), mime_type, trigger, content_size,
           event_result));
+#endif // FULL_SAFE_BROWSING
 }
 
 void SafeBrowsingPrivateEventRouter::OnAnalysisConnectorWarningBypassed(
@@ -533,6 +542,7 @@ void SafeBrowsingPrivateEventRouter::OnAnalysisConnectorWarningBypassed(
     safe_browsing::DeepScanAccessPoint access_point,
     const enterprise_connectors::ContentAnalysisResponse::Result& result,
     const int64_t content_size) {
+#if defined(FULL_SAFE_BROWSING)
   if (!IsRealtimeReportingEnabled())
     return;
 
@@ -573,6 +583,7 @@ void SafeBrowsingPrivateEventRouter::OnAnalysisConnectorWarningBypassed(
           result, url.spec(), file_name, download_digest_sha256,
           GetProfileUserName(), mime_type, trigger, access_point,
           content_size));
+#endif // FULL_SAFE_BROWSING
 }
 
 void SafeBrowsingPrivateEventRouter::OnUnscannedFileEvent(
@@ -585,6 +596,7 @@ void SafeBrowsingPrivateEventRouter::OnUnscannedFileEvent(
     const std::string& reason,
     const int64_t content_size,
     safe_browsing::EventResult event_result) {
+#if defined(FULL_SAFE_BROWSING)
   if (!IsRealtimeReportingEnabled())
     return;
 
@@ -624,6 +636,7 @@ void SafeBrowsingPrivateEventRouter::OnUnscannedFileEvent(
           url.spec(), file_name, download_digest_sha256, GetProfileUserName(),
           mime_type, trigger, access_point, reason, content_size,
           event_result));
+#endif // FULL_SAFE_BROWSING
 }
 
 void SafeBrowsingPrivateEventRouter::OnDangerousDownloadEvent(
@@ -634,6 +647,7 @@ void SafeBrowsingPrivateEventRouter::OnDangerousDownloadEvent(
     const std::string& mime_type,
     const int64_t content_size,
     safe_browsing::EventResult event_result) {
+#if defined(FULL_SAFE_BROWSING)
   if (!IsRealtimeReportingEnabled())
     return;
 
@@ -668,6 +682,7 @@ void SafeBrowsingPrivateEventRouter::OnDangerousDownloadEvent(
           },
           url.spec(), file_name, download_digest_sha256, GetProfileUserName(),
           threat_type, mime_type, content_size, event_result));
+#endif
 }
 
 void SafeBrowsingPrivateEventRouter::OnDangerousDownloadWarningBypassed(
@@ -677,6 +692,7 @@ void SafeBrowsingPrivateEventRouter::OnDangerousDownloadWarningBypassed(
     const std::string& threat_type,
     const std::string& mime_type,
     const int64_t content_size) {
+#if defined(FULL_SAFE_BROWSING)
   if (!IsRealtimeReportingEnabled())
     return;
 
@@ -710,6 +726,7 @@ void SafeBrowsingPrivateEventRouter::OnDangerousDownloadWarningBypassed(
           },
           url.spec(), file_name, download_digest_sha256, GetProfileUserName(),
           threat_type, mime_type, content_size));
+#endif // FULL_SAFE_BROWSING
 }
 
 // static
@@ -868,15 +885,6 @@ bool SafeBrowsingPrivateEventRouter::IsRealtimeReportingEnabled() {
 
 void SafeBrowsingPrivateEventRouter::IfAuthorized(
     base::OnceCallback<void(bool)> cont) {
-  if (!binary_upload_service_ && g_browser_process) {
-    binary_upload_service_ =
-        safe_browsing::BinaryUploadServiceFactory::GetForProfile(
-            Profile::FromBrowserContext(context_));
-  }
-
-  // TODO(crbug/1069049): Use reporting URL.
-  if (binary_upload_service_)
-    binary_upload_service_->IsAuthorized(GURL(), std::move(cont));
 }
 
 void SafeBrowsingPrivateEventRouter::ReportRealtimeEvent(
@@ -934,7 +942,11 @@ void SafeBrowsingPrivateEventRouter::ReportRealtimeEventCallback(
 }
 
 std::string SafeBrowsingPrivateEventRouter::GetProfileUserName() const {
+#if defined(FULL_SAFE_BROWSING)
   return safe_browsing::GetProfileEmail(identity_manager_);
+#else
+  return "";
+#endif
 }
 
 #if defined(OS_CHROMEOS)

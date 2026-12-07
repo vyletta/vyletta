@@ -7,7 +7,6 @@
 #include <utility>
 
 #include "components/prefs/pref_service.h"
-#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
 #include "components/security_interstitials/content/settings_page_helper.h"
 #include "components/security_interstitials/core/metrics_helper.h"
 #include "content/public/browser/web_contents.h"
@@ -96,11 +95,6 @@ SecurityInterstitialControllerClient::GetApplicationLocale() const {
 PrefService*
 SecurityInterstitialControllerClient::GetPrefService() {
   return prefs_;
-}
-
-const std::string
-SecurityInterstitialControllerClient::GetExtendedReportingPrefName() const {
-  return prefs::kSafeBrowsingScoutReportingEnabled;
 }
 
 bool SecurityInterstitialControllerClient::CanLaunchDateAndTimeSettings() {

@@ -26,7 +26,6 @@
 #include "components/prefs/pref_service.h"
 #include "components/prefs/scoped_user_pref_update.h"
 #include "components/profile_metrics/state.h"
-#include "components/signin/public/base/signin_pref_names.h"
 #include "components/signin/public/identity_manager/account_info.h"
 #include "ui/base/resource/resource_bundle.h"
 #include "ui/gfx/canvas.h"
@@ -429,7 +428,7 @@ bool ProfileAttributesEntry::IsAuthError() const {
 }
 
 bool ProfileAttributesEntry::IsSignedInWithCredentialProvider() const {
-  return GetBool(prefs::kSignedInWithCredentialProvider);
+  return false;
 }
 
 size_t ProfileAttributesEntry::GetAvatarIconIndex() const {
@@ -549,9 +548,6 @@ void ProfileAttributesEntry::SetIsSigninRequired(bool value) {
 }
 
 void ProfileAttributesEntry::SetSignedInWithCredentialProvider(bool value) {
-  if (value != GetBool(prefs::kSignedInWithCredentialProvider)) {
-    SetBool(prefs::kSignedInWithCredentialProvider, value);
-  }
 }
 
 void ProfileAttributesEntry::LockForceSigninProfile(bool is_lock) {

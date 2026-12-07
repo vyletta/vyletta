@@ -187,14 +187,6 @@ PasswordStoreFactory::BuildServiceInstanceFor(
   password_manager_util::RemoveUselessCredentials(ps, profile->GetPrefs(), 60,
                                                   network_context_getter);
 
-#if defined(OS_WIN) || defined(OS_MAC) || \
-    (defined(OS_LINUX) && !defined(OS_CHROMEOS))
-  std::unique_ptr<password_manager::PasswordStoreSigninNotifier> notifier =
-      std::make_unique<password_manager::PasswordStoreSigninNotifierImpl>(
-          IdentityManagerFactory::GetForProfile(profile));
-  ps->SetPasswordStoreSigninNotifier(std::move(notifier));
-#endif
-
   return ps;
 }
 

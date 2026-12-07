@@ -33,8 +33,6 @@ static_library("base") {
     "signin_client.h",
     "signin_metrics.cc",
     "signin_metrics.h",
-    "signin_pref_names.cc",
-    "signin_pref_names.h",
     "signin_switches.cc",
     "signin_switches.h",
   ]

@@ -18,7 +18,6 @@
 #include "components/pref_registry/pref_registry_syncable.h"
 #include "components/prefs/pref_service.h"
 #include "components/signin/public/base/signin_buildflags.h"
-#include "components/signin/public/base/signin_pref_names.h"
 #include "google_apis/google_api_keys.h"
 
 #if defined(OS_CHROMEOS)
@@ -92,7 +91,6 @@ AccountConsistencyModeManager::AccountConsistencyModeManager(Profile* profile)
   bool signin_allowed = CanEnableDiceForBuild() &&
                         IsBrowserSigninAllowedByCommandLine() &&
                         prefs->GetBoolean(prefs::kSigninAllowedOnNextStartup);
-  prefs->SetBoolean(prefs::kSigninAllowed, signin_allowed);
 
   UMA_HISTOGRAM_BOOLEAN("Signin.SigninAllowed", signin_allowed);
 #endif
@@ -118,7 +116,7 @@ void AccountConsistencyModeManager::RegisterProfilePrefs(
 #if BUILDFLAG(ENABLE_DICE_SUPPORT)
   registry->RegisterBooleanPref(kDiceMigrationCompletePref, false);
 #endif
-  registry->RegisterBooleanPref(prefs::kSigninAllowedOnNextStartup, true);
+  registry->RegisterBooleanPref(prefs::kSigninAllowedOnNextStartup, false);
 }
 
 // static
@@ -209,7 +207,7 @@ AccountConsistencyModeManager::ComputeAccountConsistencyMethod(
   if (profile->IsLegacySupervised())
     return AccountConsistencyMethod::kDisabled;
 
-  if (!profile->GetPrefs()->GetBoolean(prefs::kSigninAllowed)) {
+  if (true) {
     VLOG(1) << "Desktop Identity Consistency disabled as sign-in to Chrome"
                "is not allowed";
     return AccountConsistencyMethod::kDisabled;

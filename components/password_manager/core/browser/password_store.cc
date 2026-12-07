@@ -44,7 +44,6 @@
 #if defined(PASSWORD_REUSE_DETECTION_ENABLED)
 #include "base/strings/string16.h"
 #include "components/password_manager/core/browser/password_store_signin_notifier.h"
-#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
 #endif
 
 namespace password_manager {
@@ -667,10 +666,7 @@ void PasswordStore::SchedulePasswordHashUpdate(bool should_log_metrics,
 
 void PasswordStore::ScheduleEnterprisePasswordURLUpdate() {
   std::vector<GURL> enterprise_login_urls;
-  safe_browsing::GetPasswordProtectionLoginURLsPref(*prefs_,
-                                                    &enterprise_login_urls);
-  GURL enterprise_change_password_url =
-      safe_browsing::GetPasswordProtectionChangePasswordURLPref(*prefs_);
+  GURL enterprise_change_password_url = GURL();
 
   ScheduleTask(base::BindOnce(&PasswordStore::SaveEnterprisePasswordURLs, this,
                               std::move(enterprise_login_urls),

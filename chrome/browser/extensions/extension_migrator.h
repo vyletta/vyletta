@@ -9,6 +9,7 @@
 
 #include "base/macros.h"
 #include "chrome/browser/extensions/external_loader.h"
+#include "url/gurl.h"
 
 class Profile;
 
@@ -37,6 +38,7 @@ class ExtensionMigrator : public ExternalLoader {
   Profile* profile_;
   const std::string old_id_;
   const std::string new_id_;
+  GURL chrome_blank_;
 
   DISALLOW_COPY_AND_ASSIGN(ExtensionMigrator);
 };

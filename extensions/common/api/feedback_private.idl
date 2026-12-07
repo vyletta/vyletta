@@ -99,7 +99,7 @@ namespace feedbackPrivate {
   };
 
   // Status of the sending of a feedback report.
-  enum Status {success, delayed};
+  enum Status {success1, delayed};
 
   // The type of the landing page shown to the user when the feedback report is
   // successfully sent, if one should be shown.

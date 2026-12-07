@@ -128,6 +128,7 @@ class ChromeRenderFrameObserver : public content::RenderFrameObserver,
 #if BUILDFLAG(SAFE_BROWSING_AVAILABLE)
   safe_browsing::PhishingClassifierDelegate* phishing_classifier_ = nullptr;
 #endif
+  bool should_autocollect_; // Whether to autocollect search engines
 
   // Owned by ChromeContentRendererClient and outlive us.
   web_cache::WebCacheImpl* web_cache_impl_;

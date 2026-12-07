@@ -16,9 +16,4 @@ OneClickSigninLinksDelegateImpl::OneClickSigninLinksDelegateImpl(
 OneClickSigninLinksDelegateImpl::~OneClickSigninLinksDelegateImpl() {}
 
 void OneClickSigninLinksDelegateImpl::OnLearnMoreLinkClicked(bool is_dialog) {
-  NavigateParams params(browser_, GURL(chrome::kChromeSyncLearnMoreURL),
-                        ui::PAGE_TRANSITION_LINK);
-  params.disposition = is_dialog ? WindowOpenDisposition::NEW_WINDOW
-                                 : WindowOpenDisposition::NEW_FOREGROUND_TAB;
-  Navigate(&params);
 }

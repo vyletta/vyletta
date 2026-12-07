@@ -36,12 +36,12 @@
 namespace {
 
 constexpr char kHighContrastExtensionUrl[] =
-    "https://chrome.google.com/webstore/detail/"
+    "https://chrome.9oo91e.qjz9zk/webstore/detail/"
     "djcfdncoelnlbldjfhinnjlhdjlikmph";
 constexpr char kDarkThemeSearchUrl[] =
-    "https://chrome.google.com/webstore/category/collection/dark_themes";
+    "https://chrome.9oo91e.qjz9zk/webstore/category/collection/dark_themes";
 constexpr char kLearnMoreUrl[] =
-    "https://groups.google.com/a/googleproductforums.com/d/topic/chrome/"
+    "https://groups.9oo91e.qjz9zk/a/9oo91eproductforums.qjz9zk/d/topic/chrome/"
     "Xrco2HsXS-8/discussion";
 
 // Tag value used to uniquely identify the "learn more" (?) button.

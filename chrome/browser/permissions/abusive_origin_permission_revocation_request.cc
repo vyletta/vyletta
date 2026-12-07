@@ -112,6 +112,7 @@ void AbusiveOriginPermissionRevocationRequest::CheckAndRevokeIfAbusive() {
   DCHECK(profile_);
   DCHECK(callback_);
 
+#if BUILDFLAG(FULL_SAFE_BROWSING)
   if (!AbusiveOriginNotificationsPermissionRevocationConfig::IsEnabled()) {
     std::move(callback_).Run(Outcome::PERMISSION_NOT_REVOKED);
     return;
@@ -147,6 +148,7 @@ void AbusiveOriginPermissionRevocationRequest::CheckAndRevokeIfAbusive() {
       return;
     }
   }
+#endif // BUILDFLAG(FULL_SAFE_BROWSING)
 
   std::move(callback_).Run(Outcome::PERMISSION_NOT_REVOKED);
 }

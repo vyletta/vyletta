@@ -22,7 +22,6 @@
 #include "chrome/common/pref_names.h"
 #include "components/feed/core/shared_prefs/pref_names.h"
 #include "components/prefs/pref_value_map.h"
-#include "components/signin/public/base/signin_pref_names.h"
 #include "extensions/buildflags/buildflags.h"
 
 namespace {
@@ -52,10 +51,6 @@ SupervisedUserSettingsPrefMappingEntry kSupervisedUserSettingsPrefMapping[] = {
     {
         supervised_users::kSafeSitesEnabled,
         prefs::kSupervisedUserSafeSites,
-    },
-    {
-        supervised_users::kSigninAllowed,
-        prefs::kSigninAllowed,
     },
     {
         supervised_users::kUserName,
@@ -123,7 +118,6 @@ void SupervisedUserPrefStore::OnNewSettingsAvailable(
     prefs_->SetInteger(prefs::kForceYouTubeRestrict,
                        safe_search_util::YOUTUBE_RESTRICT_MODERATE);
     prefs_->SetBoolean(prefs::kHideWebStoreIcon, false);
-    prefs_->SetBoolean(prefs::kSigninAllowed, false);
     prefs_->SetBoolean(feed::prefs::kEnableSnippets, false);
 
     // Copy supervised user settings to prefs.

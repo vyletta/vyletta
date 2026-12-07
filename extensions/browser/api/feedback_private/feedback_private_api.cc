@@ -415,7 +415,7 @@ void FeedbackPrivateSendFeedbackFunction::OnCompleted(
     bool success) {
   Respond(TwoArguments(
       std::make_unique<base::Value>(feedback_private::ToString(
-          success ? feedback_private::STATUS_SUCCESS
+          success ? feedback_private::STATUS_SUCCESS1
                   : feedback_private::STATUS_DELAYED)),
       std::make_unique<base::Value>(feedback_private::ToString(type))));
   if (!success) {

@@ -50,30 +50,7 @@ RealTimeUrlLookupServiceFactory::RealTimeUrlLookupServiceFactory()
 
 KeyedService* RealTimeUrlLookupServiceFactory::BuildServiceInstanceFor(
     content::BrowserContext* context) const {
-  if (!g_browser_process->safe_browsing_service()) {
-    return nullptr;
-  }
-  Profile* profile = Profile::FromBrowserContext(context);
-  auto url_loader_factory =
-      std::make_unique<network::CrossThreadPendingSharedURLLoaderFactory>(
-          g_browser_process->safe_browsing_service()->GetURLLoaderFactory(
-              profile));
-  const policy::BrowserPolicyConnector* browser_policy_connector =
-      g_browser_process->browser_policy_connector();
-  bool is_under_advanced_protection = false;
-#if BUILDFLAG(FULL_SAFE_BROWSING)
-  is_under_advanced_protection =
-      AdvancedProtectionStatusManagerFactory::GetForProfile(profile)
-          ->IsUnderAdvancedProtection();
-#endif
-  return new RealTimeUrlLookupService(
-      network::SharedURLLoaderFactory::Create(std::move(url_loader_factory)),
-      VerdictCacheManagerFactory::GetForProfile(profile),
-      IdentityManagerFactory::GetForProfile(profile),
-      ProfileSyncServiceFactory::GetForProfile(profile), profile->GetPrefs(),
-      GetProfileManagementStatus(browser_policy_connector),
-      is_under_advanced_protection, profile->IsOffTheRecord(),
-      g_browser_process->variations_service());
+  return nullptr;
 }
 
 }  // namespace safe_browsing

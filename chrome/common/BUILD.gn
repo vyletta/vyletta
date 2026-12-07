@@ -197,7 +197,6 @@ static_library("common") {
     "//components/policy/core/common",
     "//components/prefs",
     "//components/safe_browsing:buildflags",
-    "//components/safe_browsing/core/web_ui:constants",
     "//components/services/app_service/public/cpp:app_share_target",
     "//components/services/heap_profiling/public/cpp",
     "//components/strings",
@@ -244,6 +243,7 @@ static_library("common") {
     "//components/page_load_metrics/common:common",
     "//components/prerender/common",
     "//components/prerender/common:mojo_bindings",
+    "//components/ungoogled:ungoogled_switches",
   ]
 
   if (enable_plugins) {
@@ -422,7 +422,6 @@ static_library("common") {
     ]
     deps += [
       "//chrome/chrome_elf:chrome_elf_main_include",
-      "//chrome/common/win:eventlog_messages",
       "//components/crash/core/app:crash_export_thunk_include",
     ]
 
@@ -481,10 +480,6 @@ static_library("common") {
       }
       deps += [ "//third_party/widevine/cdm:headers" ]
     }
-  }
-
-  if (safe_browsing_mode != 0) {
-    public_deps += [ "//chrome/common/safe_browsing" ]
   }
 
   if (is_linux || is_chromeos) {
@@ -758,10 +753,6 @@ mojom("mojo_bindings") {
 
   if (is_mac) {
     public_deps += [ "//components/remote_cocoa/common:mojo" ]
-  }
-
-  if (safe_browsing_mode == 1) {
-    public_deps += [ "//chrome/services/file_util/public/mojom" ]
   }
 
   overridden_deps = [

@@ -66,7 +66,7 @@ class PDFIFrameNavigationThrottleTest : public ChromeRenderViewHostTestHarness {
     // Register a fake PDF Viewer plugin into our plugin service.
     content::WebPluginInfo info;
     info.name =
-        base::ASCIIToUTF16(ChromeContentClient::kPDFExtensionPluginName);
+        base::ASCIIToUTF16(ChromeContentClient::GetPDFExtensionPluginName());
     info.mime_types.push_back(content::WebPluginMimeType(
         kPDFMimeType, "pdf", "Fake PDF description"));
     plugin_service->RegisterInternalPlugin(info, true);

@@ -60,7 +60,6 @@ static const char* kBadFlags[] = {
     // These flags disable sandbox-related security.
     sandbox::policy::switches::kDisableGpuSandbox,
     sandbox::policy::switches::kDisableSeccompFilterSandbox,
-    sandbox::policy::switches::kDisableSetuidSandbox,
     sandbox::policy::switches::kNoSandbox,
 #if defined(OS_WIN)
     sandbox::policy::switches::kAllowThirdPartyModules,

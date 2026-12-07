@@ -20,7 +20,6 @@
 #include "components/signin/internal/identity_manager/profile_oauth2_token_service.h"
 #include "components/signin/public/base/signin_client.h"
 #include "components/signin/public/base/signin_metrics.h"
-#include "components/signin/public/base/signin_pref_names.h"
 #include "components/signin/public/base/signin_switches.h"
 
 PrimaryAccountManager::PrimaryAccountManager(
@@ -47,24 +46,10 @@ PrimaryAccountManager::~PrimaryAccountManager() {
 
 // static
 void PrimaryAccountManager::RegisterProfilePrefs(PrefRegistrySimple* registry) {
-  registry->RegisterStringPref(prefs::kGoogleServicesHostedDomain,
-                               std::string());
-  registry->RegisterStringPref(prefs::kGoogleServicesLastAccountId,
-                               std::string());
-  registry->RegisterStringPref(prefs::kGoogleServicesLastUsername,
-                               std::string());
-  registry->RegisterStringPref(prefs::kGoogleServicesAccountId, std::string());
-  registry->RegisterBooleanPref(prefs::kGoogleServicesConsentedToSync, false);
-  registry->RegisterBooleanPref(prefs::kAutologinEnabled, true);
-  registry->RegisterListPref(prefs::kReverseAutologinRejectedEmailList);
-  registry->RegisterBooleanPref(prefs::kSigninAllowed, true);
-  registry->RegisterBooleanPref(prefs::kSignedInWithCredentialProvider, false);
 }
 
 // static
 void PrimaryAccountManager::RegisterPrefs(PrefRegistrySimple* registry) {
-  registry->RegisterStringPref(prefs::kGoogleServicesUsernamePattern,
-                               std::string());
 }
 
 void PrimaryAccountManager::Initialize(PrefService* local_state) {
@@ -72,25 +57,7 @@ void PrimaryAccountManager::Initialize(PrefService* local_state) {
   DCHECK(!IsInitialized());
   initialized_ = true;
 
-  // If the user is clearing the token service from the command line, then
-  // clear their login info also (not valid to be logged in without any
-  // tokens).
-  base::CommandLine* cmd_line = base::CommandLine::ForCurrentProcess();
-  if (cmd_line->HasSwitch(switches::kClearTokenService))
-    SetPrimaryAccountInternal(CoreAccountInfo(), false);
-
-  std::string pref_account_id =
-      client_->GetPrefs()->GetString(prefs::kGoogleServicesAccountId);
-
-  // Initial value for the kGoogleServicesConsentedToSync preference if it is
-  // missing.
-  const PrefService::Preference* consented_pref =
-      client_->GetPrefs()->FindPreference(
-          prefs::kGoogleServicesConsentedToSync);
-  if (consented_pref->IsDefaultValue()) {
-    client_->GetPrefs()->SetBoolean(prefs::kGoogleServicesConsentedToSync,
-                                    !pref_account_id.empty());
-  }
+  std::string pref_account_id;
 
   if (!pref_account_id.empty()) {
     if (account_tracker_service_->GetMigrationState() ==
@@ -100,14 +67,11 @@ void PrimaryAccountManager::Initialize(PrefService* local_state) {
       // |account_info.gaia| could be empty if |account_id| is already gaia id.
       if (!account_info.gaia.empty()) {
         pref_account_id = account_info.gaia;
-        client_->GetPrefs()->SetString(prefs::kGoogleServicesAccountId,
-                                       account_info.gaia);
       }
     }
   }
 
-  bool consented =
-      client_->GetPrefs()->GetBoolean(prefs::kGoogleServicesConsentedToSync);
+  bool consented = false;
   CoreAccountId account_id = CoreAccountId::FromString(pref_account_id);
   CoreAccountInfo account_info =
       account_tracker_service_->GetAccountInfo(account_id);
@@ -176,8 +140,7 @@ void PrimaryAccountManager::SetAuthenticatedAccountInfo(
 
 #if DCHECK_IS_ON()
   {
-    std::string pref_account_id =
-        client_->GetPrefs()->GetString(prefs::kGoogleServicesAccountId);
+    std::string pref_account_id;
     bool consented_to_sync =
         client_->GetPrefs()->GetBoolean(prefs::kGoogleServicesConsentedToSync);
 
@@ -193,10 +156,6 @@ void PrimaryAccountManager::SetAuthenticatedAccountInfo(
   // Go ahead and update the last signed in account info here as well. Once a
   // user is signed in the corresponding preferences should match. Doing it here
   // as opposed to on signin allows us to catch the upgrade scenario.
-  client_->GetPrefs()->SetString(prefs::kGoogleServicesLastAccountId,
-                                 account_info.account_id.ToString());
-  client_->GetPrefs()->SetString(prefs::kGoogleServicesLastUsername,
-                                 account_info.email);
 
   // Commit authenticated account info immediately so that it does not get lost
   // if Chrome crashes before the next commit interval.
@@ -210,19 +169,10 @@ void PrimaryAccountManager::SetPrimaryAccountInternal(
 
   PrefService* prefs = client_->GetPrefs();
   const std::string& account_id = primary_account_info_.account_id.ToString();
-  if (account_id.empty()) {
-    DCHECK(!consented_to_sync);
-    prefs->ClearPref(prefs::kGoogleServicesAccountId);
-    prefs->ClearPref(prefs::kGoogleServicesConsentedToSync);
-  } else {
-    prefs->SetString(prefs::kGoogleServicesAccountId, account_id);
-    prefs->SetBoolean(prefs::kGoogleServicesConsentedToSync, consented_to_sync);
-  }
 }
 
 bool PrimaryAccountManager::IsAuthenticated() const {
-  bool consented_pref =
-      client_->GetPrefs()->GetBoolean(prefs::kGoogleServicesConsentedToSync);
+  bool consented_pref = false;
   DCHECK(!consented_pref || !primary_account_info().account_id.empty());
   return consented_pref;
 }
@@ -352,7 +302,6 @@ void PrimaryAccountManager::OnSignoutDecisionReached(
   }
 
   const CoreAccountInfo account_info = primary_account_info();
-  client_->GetPrefs()->ClearPref(prefs::kGoogleServicesHostedDomain);
   // Revoke the sync consent.
   if (IsAuthenticated())
     SetPrimaryAccountInternal(account_info, /*consented_to_sync=*/false);

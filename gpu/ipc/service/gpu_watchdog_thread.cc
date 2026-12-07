@@ -44,7 +44,7 @@ const int kGpuTimeout = 30000;
 // hangs at context creation during startup. See https://crbug.com/918490.
 const int kGpuTimeout = 15000;
 #else
-const int kGpuTimeout = 10000;
+const int kGpuTimeout = 20000;
 #endif
 
 // The same set of timeouts from Watchdog V2 so we can compare the results

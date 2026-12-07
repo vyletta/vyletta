@@ -24,6 +24,7 @@ namespace {
 
 // For malware interstitial pages, we link the problematic URL to Google's
 // diagnostic page.
+// trk:228
 const char kSbDiagnosticUrl[] =
     "https://transparencyreport.google.com/safe-browsing/search?url=%s";
 

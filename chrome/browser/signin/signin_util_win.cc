@@ -32,7 +32,6 @@
 #include "components/prefs/pref_service.h"
 #include "components/signin/core/browser/about_signin_internals.h"
 #include "components/signin/public/base/signin_metrics.h"
-#include "components/signin/public/base/signin_pref_names.h"
 #include "components/signin/public/identity_manager/accounts_mutator.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 
@@ -134,9 +133,6 @@ void ImportCredentialsFromProvider(Profile* profile,
                                        account_id, nullptr));
     }
   }
-
-  // Mark this profile as having been signed in with the credential provider.
-  profile->GetPrefs()->SetBoolean(prefs::kSignedInWithCredentialProvider, true);
 }
 
 // Extracts preferences to consider while signing in through credential
@@ -355,8 +351,7 @@ bool ReauthWithCredentialProviderIfPossible(Profile* profile) {
   //  - The profile is already signed in.
   //  - The profile is in an auth error state.
   auto* identity_manager = IdentityManagerFactory::GetForProfile(profile);
-  if (!(profile->GetPrefs()->GetBoolean(
-            prefs::kSignedInWithCredentialProvider) &&
+  if (!(false &&
         identity_manager->HasPrimaryAccount() &&
         identity_manager->HasAccountWithRefreshTokenInPersistentErrorState(
             identity_manager->GetPrimaryAccountId()))) {

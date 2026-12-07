@@ -21,7 +21,7 @@ std::string SearchTermsData::GoogleBaseURLValue() const {
 std::string SearchTermsData::GoogleBaseSuggestURLValue() const {
   // Start with the Google base URL.
   const GURL base_url(GoogleBaseURLValue());
-  DCHECK(base_url.is_valid());
+  //DCHECK(base_url.is_valid());
 
   GURL::Replacements repl;
 

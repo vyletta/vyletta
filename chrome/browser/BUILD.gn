@@ -318,8 +318,6 @@ static_library("browser") {
     "component_updater/ssl_error_assistant_component_installer.h",
     "component_updater/sth_set_component_remover.cc",
     "component_updater/sth_set_component_remover.h",
-    "component_updater/subresource_filter_component_installer.cc",
-    "component_updater/subresource_filter_component_installer.h",
     "component_updater/tls_deprecation_config_component_installer.cc",
     "component_updater/tls_deprecation_config_component_installer.h",
     "component_updater/trust_token_key_commitments_component_installer.cc",
@@ -1838,7 +1836,6 @@ static_library("browser") {
   allow_circular_includes_from = [
     "//chrome/browser/ui",
     "//chrome/browser/ui/webui/bluetooth_internals",
-    "//chrome/browser/safe_browsing",
   ]
 
   public_deps = [
@@ -1913,9 +1910,6 @@ static_library("browser") {
     "//chrome/browser/reputation:proto",
     "//chrome/browser/resource_coordinator:mojo_bindings",
     "//chrome/browser/resource_coordinator:tab_manager_features",
-    "//chrome/browser/safe_browsing",
-    "//chrome/browser/safe_browsing:advanced_protection",
-    "//chrome/browser/safe_browsing:url_lookup_service_factory",
     "//chrome/browser/search/shopping_tasks:mojo_bindings",
     "//chrome/browser/sharing:buildflags",
     "//chrome/browser/sharing/proto",
@@ -2042,6 +2036,7 @@ static_library("browser") {
     "//components/net_log",
     "//components/network_hints/common:mojo_bindings",
     "//components/network_session_configurator/browser",
+    "//components/network_session_configurator/common",
     "//components/network_time",
     "//components/ntp_tiles",
     "//components/offline_items_collection/core",
@@ -2087,18 +2082,6 @@ static_library("browser") {
     "//components/reading_list/core",
     "//components/renderer_context_menu",
     "//components/resources",
-    "//components/safe_browsing/content/browser",
-    "//components/safe_browsing/content/password_protection",
-    "//components/safe_browsing/core:download_file_types_proto",
-    "//components/safe_browsing/core:features",
-    "//components/safe_browsing/core:file_type_policies",
-    "//components/safe_browsing/core:public",
-    "//components/safe_browsing/core/browser",
-    "//components/safe_browsing/core/common",
-    "//components/safe_browsing/core/common:safe_browsing_policy_handler",
-    "//components/safe_browsing/core/db:database_manager",
-    "//components/safe_browsing/core/realtime:policy_engine",
-    "//components/safe_browsing/core/realtime:url_lookup_service",
     "//components/safe_search_api",
     "//components/safe_search_api:safe_search_client",
     "//components/schema_org/common:improved_mojom",
@@ -2250,6 +2233,7 @@ static_library("browser") {
     "//third_party/libyuv",
     "//third_party/metrics_proto",
     "//third_party/re2",
+    "//components/ungoogled:ungoogled_switches",
     "//third_party/webrtc_overrides:webrtc_component",
     "//third_party/widevine/cdm:buildflags",
     "//third_party/widevine/cdm:headers",
@@ -3355,8 +3339,6 @@ static_library("browser") {
       "download/download_commands.h",
       "download/download_crx_util.cc",
       "download/download_crx_util.h",
-      "download/download_danger_prompt.cc",
-      "download/download_danger_prompt.h",
       "download/download_dir_policy_handler.cc",
       "download/download_dir_policy_handler.h",
       "download/download_dir_util.cc",
@@ -4420,8 +4402,6 @@ static_library("browser") {
       "chrome_browser_main_win.cc",
       "chrome_browser_main_win.h",
       "component_updater/recovery_improved_component_installer_win.cc",
-      "component_updater/sw_reporter_installer_win.cc",
-      "component_updater/sw_reporter_installer_win.h",
       "download/download_status_updater_win.cc",
       "download/trusted_sources_manager_win.cc",
       "first_run/first_run_internal_win.cc",
@@ -4553,8 +4533,6 @@ static_library("browser") {
       ":chrome_process_finder",
       "//base/win:base_win_buildflags",
       "//chrome/app/theme:chrome_unscaled_resources_grit",
-      "//chrome/browser/safe_browsing/chrome_cleaner",
-      "//chrome/browser/safe_browsing/chrome_cleaner:public",
       "//chrome/browser/web_applications/chrome_pwa_launcher:util",
       "//chrome/browser/win/conflicts:module_info",
       "//chrome/chrome_elf:constants",
@@ -4584,8 +4562,6 @@ static_library("browser") {
       "//ui/base:fullscreen_win",
       "//ui/base/cursor",
     ]
-    allow_circular_includes_from +=
-        [ "//chrome/browser/safe_browsing/chrome_cleaner" ]
 
     all_dependent_configs = [ ":browser_win_linker_flags" ]
 
@@ -5012,7 +4988,7 @@ static_library("browser") {
     ]
   }
 
-  if (is_win || is_mac || (is_linux && !is_chromeos)) {
+  if (false) {
     sources += [
       "password_manager/password_store_signin_notifier_impl.cc",
       "password_manager/password_store_signin_notifier_impl.h",
@@ -6303,10 +6279,6 @@ grit("resources") {
       "//chrome/browser/resources/chromeos/internet_detail_dialog:build",
     ]
   }
-
-  if (safe_browsing_mode == 1) {
-    deps += [ "//chrome/browser/ui/webui/reset_password:mojo_bindings_js" ]
-  }
 }
 
 if (is_chrome_branded) {
@@ -6463,7 +6435,6 @@ static_library("test_support") {
 
   public_deps = [
     ":browser",
-    "//chrome/browser/safe_browsing:test_support",
     "//chrome/browser/ui:test_support",
   ]
   deps = [
@@ -6472,7 +6443,6 @@ static_library("test_support") {
     "//chrome/browser/reputation:proto",
     "//chrome/browser/subresource_filter:test_support",
     "//chrome/common",
-    "//chrome/common/safe_browsing:proto",
     "//components/browser_sync:test_support",
     "//components/consent_auditor:test_support",
     "//components/invalidation/impl",
@@ -6480,7 +6450,6 @@ static_library("test_support") {
     "//components/password_manager/core/browser:test_support",
     "//components/policy/core/browser:test_support",
     "//components/prefs:test_support",
-    "//components/safe_browsing/core:csd_proto",
     "//components/search_engines:test_support",
     "//components/security_interstitials/content:security_interstitial_page",
     "//components/services/unzip/content",
@@ -6671,36 +6640,6 @@ static_library("test_support") {
       "local_discovery/fake_service_discovery_device_lister.h",
       "local_discovery/test_service_discovery_client.cc",
       "local_discovery/test_service_discovery_client.h",
-    ]
-  }
-
-  if (safe_browsing_mode != 0) {
-    # "Safe Browsing Basic" files used for safe browsing in full mode
-    #(safe_browsing = 1) and mobile(=2)
-    sources += [
-      "safe_browsing/certificate_reporting_service_test_utils.cc",
-      "safe_browsing/certificate_reporting_service_test_utils.h",
-      "safe_browsing/mock_report_sender.cc",
-      "safe_browsing/mock_report_sender.h",
-    ]
-    deps += [
-      "//chrome/browser/safe_browsing",
-      "//components/encrypted_messages",
-      "//components/security_interstitials/content:security_interstitial_page",
-    ]
-  }
-
-  if (safe_browsing_mode == 1) {
-    sources += [
-      "extensions/fake_safe_browsing_database_manager.cc",
-      "extensions/fake_safe_browsing_database_manager.h",
-      "safe_browsing/cloud_content_scanning/fake_deep_scanning_dialog_delegate.cc",
-      "safe_browsing/cloud_content_scanning/fake_deep_scanning_dialog_delegate.h",
-    ]
-    deps += [
-      "//chrome/browser/safe_browsing",
-      "//components/enterprise/common/proto:connectors_proto",
-      "//components/safe_browsing/core/db:test_database_manager",
     ]
   }
 

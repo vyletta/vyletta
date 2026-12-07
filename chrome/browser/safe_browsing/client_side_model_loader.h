@@ -42,7 +42,6 @@ class ModelLoader {
   static const int kClientModelFetchIntervalMs;
   static const char kClientModelFinchExperiment[];
   static const char kClientModelFinchParam[];
-  static const char kClientModelUrlPrefix[];
   static const char kClientModelNamePattern[];
 
   // Enum used to keep stats about why we fail to get the client model. This

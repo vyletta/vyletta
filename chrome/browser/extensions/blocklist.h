@@ -18,7 +18,6 @@
 #include "base/memory/weak_ptr.h"
 #include "base/observer_list.h"
 #include "components/keyed_service/core/keyed_service.h"
-#include "components/safe_browsing/core/db/database_manager.h"
 #include "extensions/browser/blocklist_state.h"
 
 namespace content {
@@ -45,20 +44,6 @@ class Blocklist : public KeyedService, public base::SupportsWeakPtr<Blocklist> {
 
    private:
     Blocklist* blocklist_;
-  };
-
-  class ScopedDatabaseManagerForTest {
-   public:
-    explicit ScopedDatabaseManagerForTest(
-        scoped_refptr<safe_browsing::SafeBrowsingDatabaseManager>
-            database_manager);
-
-    ~ScopedDatabaseManagerForTest();
-
-   private:
-    scoped_refptr<safe_browsing::SafeBrowsingDatabaseManager> original_;
-
-    DISALLOW_COPY_AND_ASSIGN(ScopedDatabaseManagerForTest);
   };
 
   using BlocklistStateMap = std::map<std::string, BlocklistState>;
@@ -115,13 +100,6 @@ class Blocklist : public KeyedService, public base::SupportsWeakPtr<Blocklist> {
   void RemoveObserver(Observer* observer);
 
  private:
-  // Use via ScopedDatabaseManagerForTest.
-  static void SetDatabaseManager(
-      scoped_refptr<safe_browsing::SafeBrowsingDatabaseManager>
-          database_manager);
-  static scoped_refptr<safe_browsing::SafeBrowsingDatabaseManager>
-  GetDatabaseManager();
-
   void ObserveNewDatabase();
 
   void NotifyObservers();

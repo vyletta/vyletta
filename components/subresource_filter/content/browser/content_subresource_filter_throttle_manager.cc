@@ -312,14 +312,6 @@ void ContentSubresourceFilterThrottleManager::MaybeAppendNavigationThrottles(
     std::vector<std::unique_ptr<content::NavigationThrottle>>* throttles) {
   DCHECK(!navigation_handle->IsSameDocument());
 
-  if (navigation_handle->IsInMainFrame() &&
-      client_->GetSafeBrowsingDatabaseManager()) {
-    throttles->push_back(
-        std::make_unique<SubresourceFilterSafeBrowsingActivationThrottle>(
-            navigation_handle, client_, content::GetIOThreadTaskRunner({}),
-            client_->GetSafeBrowsingDatabaseManager()));
-  }
-
   if (!dealer_handle_)
     return;
   if (auto filtering_throttle =

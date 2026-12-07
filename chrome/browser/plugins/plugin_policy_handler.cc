@@ -53,9 +53,9 @@ void PluginPolicyHandler::ProcessPolicy(const policy::PolicyMap& policies,
     std::string plugin;
     if (!plugins->GetString(i, &plugin))
       continue;
-    if ((base::MatchPattern(ChromeContentClient::kPDFExtensionPluginName,
+    if ((base::MatchPattern(ChromeContentClient::GetPDFExtensionPluginName(),
                             plugin) ||
-         base::MatchPattern(ChromeContentClient::kPDFInternalPluginName,
+         base::MatchPattern(ChromeContentClient::GetPDFInternalPluginName(),
                             plugin)) &&
         !policies.GetValue(policy::key::kAlwaysOpenPdfExternally)) {
       prefs->SetValue(prefs::kPluginsAlwaysOpenPdfExternally,
@@ -107,9 +107,9 @@ void PluginPolicyHandler::ApplyPolicySettings(const policy::PolicyMap& policies,
     std::string plugin;
     if (!plugins->GetString(i, &plugin))
       continue;
-    if ((base::MatchPattern(ChromeContentClient::kPDFExtensionPluginName,
+    if ((base::MatchPattern(ChromeContentClient::GetPDFExtensionPluginName(),
                             plugin) ||
-         base::MatchPattern(ChromeContentClient::kPDFInternalPluginName,
+         base::MatchPattern(ChromeContentClient::GetPDFInternalPluginName(),
                             plugin)) &&
         !policies.GetValue(policy::key::kAlwaysOpenPdfExternally)) {
       prefs->RemoveValue(prefs::kPluginsAlwaysOpenPdfExternally);

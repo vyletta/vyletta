@@ -15,9 +15,6 @@
 #include "chrome/browser/ui/browser_navigator.h"
 #include "chrome/browser/ui/chrome_pages.h"
 #include "chrome/common/webui_url_constants.h"
-#include "components/safe_browsing/content/web_ui/safe_browsing_ui.h"
-#include "components/safe_browsing/core/common/safe_browsing_policy_handler.h"
-#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
 #include "ui/base/page_transition_types.h"
 #include "ui/base/window_open_disposition.h"
 
@@ -46,24 +43,6 @@ void PromoBrowserCommandHandler::CanShowPromoWithCommand(
     promo_browser_command::mojom::Command command_id,
     CanShowPromoWithCommandCallback callback) {
   bool can_show = false;
-  switch (static_cast<Command>(command_id)) {
-    case Command::kUnknownCommand:
-      // Nothing to do.
-      break;
-    case Command::kOpenSafetyCheck:
-      can_show = true;
-      break;
-    case Command::kOpenSafeBrowsingEnhancedProtectionSettings: {
-      bool managed = safe_browsing::SafeBrowsingPolicyHandler::
-          IsSafeBrowsingProtectionLevelSetByPolicy(profile_->GetPrefs());
-      bool already_enabled =
-          safe_browsing::IsEnhancedProtectionEnabled(*(profile_->GetPrefs()));
-      can_show = !managed && !already_enabled;
-    } break;
-    default:
-      NOTREACHED() << "Unspecified behavior for command " << command_id;
-      break;
-  }
   std::move(callback).Run(can_show);
 }
 
@@ -96,13 +75,6 @@ void PromoBrowserCommandHandler::ExecuteCommandWithDisposition(
       base::RecordAction(
           base::UserMetricsAction("NewTabPage_Promos_SafetyCheck"));
       break;
-    case Command::kOpenSafeBrowsingEnhancedProtectionSettings:
-      NavigateToURL(GURL(chrome::GetSettingsUrl(
-                        chrome::kSafeBrowsingEnhancedProtectionSubPage)),
-                    disposition);
-      base::RecordAction(
-          base::UserMetricsAction("NewTabPage_Promos_EnhancedProtection"));
-      break;
     default:
       NOTREACHED() << "Unspecified behavior for command " << id;
       break;
@@ -115,9 +87,6 @@ void PromoBrowserCommandHandler::EnableCommands() {
       static_cast<int>(Command::kUnknownCommand), true);
   GetCommandUpdater()->UpdateCommandEnabled(
       static_cast<int>(Command::kOpenSafetyCheck), true);
-  GetCommandUpdater()->UpdateCommandEnabled(
-      static_cast<int>(Command::kOpenSafeBrowsingEnhancedProtectionSettings),
-      true);
 }
 
 CommandUpdater* PromoBrowserCommandHandler::GetCommandUpdater() {

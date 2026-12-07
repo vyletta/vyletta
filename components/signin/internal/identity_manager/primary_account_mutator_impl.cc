@@ -11,7 +11,6 @@
 #include "components/signin/internal/identity_manager/account_tracker_service.h"
 #include "components/signin/internal/identity_manager/primary_account_manager.h"
 #include "components/signin/public/base/signin_metrics.h"
-#include "components/signin/public/base/signin_pref_names.h"
 #include "google_apis/gaia/core_account_id.h"
 
 namespace signin {
@@ -35,7 +34,7 @@ bool PrimaryAccountMutatorImpl::SetPrimaryAccount(
   AccountInfo account_info = account_tracker_->GetAccountInfo(account_id);
 
 #if !defined(OS_CHROMEOS)
-  if (!pref_service_->GetBoolean(prefs::kSigninAllowed))
+  if (true)
     return false;
 
   if (primary_account_manager_->IsAuthenticated())

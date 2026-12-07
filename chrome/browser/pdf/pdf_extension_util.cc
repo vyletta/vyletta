@@ -152,7 +152,7 @@ std::string GetManifest() {
   DCHECK(manifest_contents.find(kNameTag) != std::string::npos);
   base::ReplaceFirstSubstringAfterOffset(
       &manifest_contents, 0, kNameTag,
-      ChromeContentClient::kPDFExtensionPluginName);
+      ChromeContentClient::GetPDFExtensionPluginName());
 
   return manifest_contents;
 }

@@ -117,9 +117,6 @@ class SigninManagerAndroid : public KeyedService {
 
   Profile* const profile_ = nullptr;
 
-  // Handler for prefs::kSigninAllowed set in user's profile.
-  BooleanPrefMember signin_allowed_;
-
   // Handler for prefs::kForceBrowserSignin. This preference is set in Local
   // State, not in user prefs.
   BooleanPrefMember force_browser_signin_;

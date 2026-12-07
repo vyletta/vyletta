@@ -234,6 +234,8 @@ class AccountTrackerService {
   AccountInfoCallback on_account_updated_callback_;
   AccountInfoCallback on_account_removed_callback_;
 
+  AccountIdMigrationState migration_state_;
+
   // Task runner used for file operations on avatar images.
   scoped_refptr<base::SequencedTaskRunner> image_storage_task_runner_;
 

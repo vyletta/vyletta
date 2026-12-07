@@ -53,9 +53,6 @@ const int kStartResourceFetchDelayMs = 60 * 1000;
 // Delay between calls to update the cache 1 day and 2 minutes in testing mode.
 const int kCacheUpdateDelayMs = 24 * 60 * 60 * 1000;
 
-const char kPluginsServerUrl[] =
-    "https://www.gstatic.com/chrome/config/plugins_3/";
-
 GURL GetPluginsServerURL() {
   std::string filename;
 #if defined(OS_WIN)
@@ -70,7 +67,7 @@ GURL GetPluginsServerURL() {
 #error Unknown platform
 #endif
 
-  return GURL(kPluginsServerUrl + filename);
+  return GURL("about:blank");
 }
 
 }  // namespace

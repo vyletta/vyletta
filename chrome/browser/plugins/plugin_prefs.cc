@@ -37,9 +37,9 @@ namespace {
 
 bool IsPDFViewerPlugin(const base::string16& plugin_name) {
   return (plugin_name ==
-          base::ASCIIToUTF16(ChromeContentClient::kPDFExtensionPluginName)) ||
+          base::ASCIIToUTF16(ChromeContentClient::GetPDFExtensionPluginName())) ||
          (plugin_name ==
-          base::ASCIIToUTF16(ChromeContentClient::kPDFInternalPluginName));
+          base::ASCIIToUTF16(ChromeContentClient::GetPDFInternalPluginName()));
 }
 
 }  // namespace

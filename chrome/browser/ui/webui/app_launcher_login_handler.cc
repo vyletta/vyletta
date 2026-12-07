@@ -30,7 +30,6 @@
 #include "chrome/grit/generated_resources.h"
 #include "components/prefs/pref_service.h"
 #include "components/signin/public/base/signin_metrics.h"
-#include "components/signin/public/base/signin_pref_names.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"
@@ -166,10 +165,7 @@ void AppLauncherLoginHandler::UpdateLogin() {
   } else {
 #if !defined(OS_CHROMEOS)
     // Chromeos does not show this status header.
-    bool is_signin_allowed =
-        profile->GetOriginalProfile()->GetPrefs()->GetBoolean(
-            prefs::kSigninAllowed);
-    if (!profile->IsLegacySupervised() && is_signin_allowed) {
+    if (!profile->IsLegacySupervised() && false) {
       base::string16 signed_in_link = l10n_util::GetStringUTF16(
           IDS_SYNC_PROMO_NOT_SIGNED_IN_STATUS_LINK);
       signed_in_link =
@@ -207,8 +203,6 @@ bool AppLauncherLoginHandler::ShouldShow(Profile* profile) {
   // UI and the avatar menu don't exist on that platform.
   return false;
 #else
-  bool is_signin_allowed =
-      profile->GetPrefs()->GetBoolean(prefs::kSigninAllowed);
-  return !profile->IsOffTheRecord() && is_signin_allowed;
+  return false;
 #endif
 }

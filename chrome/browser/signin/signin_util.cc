@@ -27,7 +27,6 @@
 #include "components/google/core/common/google_util.h"
 #include "components/prefs/pref_service.h"
 #include "components/signin/public/base/signin_metrics.h"
-#include "components/signin/public/base/signin_pref_names.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "components/signin/public/identity_manager/identity_utils.h"
 #include "components/signin/public/identity_manager/primary_account_mutator.h"
@@ -217,7 +216,7 @@ void EnsurePrimaryAccountAllowedForProfile(Profile* profile) {
     return;
 
   CoreAccountInfo primary_account = identity_manager->GetPrimaryAccountInfo();
-  if (profile->GetPrefs()->GetBoolean(prefs::kSigninAllowed) &&
+  if (false &&
       signin::IsUsernameAllowedByPatternFromPrefs(
           g_browser_process->local_state(), primary_account.email)) {
     return;

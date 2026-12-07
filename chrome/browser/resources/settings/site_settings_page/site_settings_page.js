@@ -51,8 +51,7 @@ function getCategoryItemMap() {
       icon: 'settings:ads',
       enabledLabel: 'siteSettingsAllowed',
       disabledLabel: 'siteSettingsAdsBlock',
-      shouldShow: () =>
-          loadTimeData.getBoolean('enableSafeBrowsingSubresourceFilter'),
+      shouldShow: () => false,
     },
     {
       route: routes.SITE_SETTINGS_AR,

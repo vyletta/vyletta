@@ -35,6 +35,19 @@
     "name": "Chrome PDF Viewer",
     "group_name_matcher": "*Chrome PDF Viewer*"
   },
+  "microsoft-edge-pdf": {
+    "mime_types": [
+    ],
+    "versions": [
+      {
+        "version": "0",
+        "status": "fully_trusted",
+        "comment": "Microsoft Edge PDF has no version information."
+      }
+    ],
+    "name": "Microsoft Edge PDF Viewer",
+    "group_name_matcher": "*Microsoft Edge PDF Viewer*"
+  },
   "chromium-pdf": {
     "mime_types": [
     ],
@@ -60,6 +73,19 @@
     ],
     "name": "Chrome PDF Plugin",
     "group_name_matcher": "*Chrome PDF Plugin*"
+  },
+  "microsoft-edge-pdf-plugin": {
+    "mime_types": [
+    ],
+    "versions": [
+      {
+        "version": "0",
+        "status": "fully_trusted",
+        "comment": "Google Chrome PDF Plugin has no version information."
+      }
+    ],
+    "name": "Microsoft Edge PDF Plugin",
+    "group_name_matcher": "*Microsoft Edge PDF Plugin*"
   },
   "chromium-pdf-plugin": {
     "mime_types": [

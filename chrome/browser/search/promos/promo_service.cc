@@ -139,6 +139,7 @@ PromoService::PromoService(
 PromoService::~PromoService() = default;
 
 void PromoService::Refresh() {
+  return;
   if (extensions::ShouldShowExtensionsCheckupPromo(profile_)) {
     ServeExtensionCheckupPromo();
     return;

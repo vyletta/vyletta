@@ -16,7 +16,6 @@
 #include "testing/gtest/include/gtest/gtest.h"
 
 #if defined(PASSWORD_REUSE_DETECTION_ENABLED)
-#include "components/safe_browsing/core/common/safe_browsing_prefs.h"  // nogncheck
 #endif  // PASSWORD_REUSE_DETECTION_ENABLED
 
 using base::ASCIIToUTF16;

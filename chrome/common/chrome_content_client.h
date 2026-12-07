@@ -41,8 +41,8 @@ class ChromeContentClient : public content::ContentClient {
   static const base::FilePath::CharType kNaClPluginFileName[];
 #endif
 
-  static const char kPDFExtensionPluginName[];
-  static const char kPDFInternalPluginName[];
+  static const char *GetPDFExtensionPluginName();
+  static const char *GetPDFInternalPluginName();
   static const base::FilePath::CharType kPDFPluginPath[];
 
   ChromeContentClient();

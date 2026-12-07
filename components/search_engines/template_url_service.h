@@ -247,7 +247,8 @@ class TemplateURLService : public WebDataServiceConsumer,
   void ResetTemplateURL(TemplateURL* url,
                         const base::string16& title,
                         const base::string16& keyword,
-                        const std::string& search_url);
+                        const std::string& search_url,
+                        const std::string& suggestions_url);
 
   // Creates TemplateURL, populating it with data from Play API. If TemplateURL
   // with matching keyword already exists then merges Play API data into it.
@@ -730,6 +731,8 @@ class TemplateURLService : public WebDataServiceConsumer,
 
   // ---------- Browser state related members ---------------------------------
   PrefService* prefs_ = nullptr;
+
+  bool should_autocollect_; // Whether search engines should be auto-collected
 
   std::unique_ptr<SearchTermsData> search_terms_data_ =
       std::make_unique<SearchTermsData>();

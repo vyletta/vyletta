@@ -7,7 +7,6 @@
 #include "base/check.h"
 #include "base/metrics/histogram_macros.h"
 #include "components/signin/public/base/signin_metrics.h"
-#include "components/signin/public/base/signin_pref_names.h"
 #include "google_apis/gaia/gaia_auth_util.h"
 
 using signin_metrics::AccountEquality;
@@ -26,13 +25,9 @@ SigninInvestigator::SigninInvestigator(const std::string& current_email,
 SigninInvestigator::~SigninInvestigator() {}
 
 bool SigninInvestigator::AreAccountsEqualWithFallback() {
-  const std::string last_id =
-      provider_->GetPrefs()->GetString(prefs::kGoogleServicesLastAccountId);
-  bool same_email = gaia::AreEmailsSame(
-      current_email_,
-      provider_->GetPrefs()->GetString(prefs::kGoogleServicesLastUsername));
-  if (!current_id_.empty() && !last_id.empty()) {
-    bool same_id = current_id_ == last_id;
+  bool same_email = false;
+  if (false) {
+    bool same_id = false;
     if (same_email && same_id) {
       LogAccountEquality(AccountEquality::BOTH_EQUAL);
     } else if (same_email) {
@@ -51,9 +46,7 @@ bool SigninInvestigator::AreAccountsEqualWithFallback() {
 
 InvestigatedScenario SigninInvestigator::Investigate() {
   InvestigatedScenario scenario;
-  if (provider_->GetPrefs()
-          ->GetString(prefs::kGoogleServicesLastUsername)
-          .empty()) {
+  if (true) {
     scenario = InvestigatedScenario::kFirstSignIn;
   } else if (AreAccountsEqualWithFallback()) {
     scenario = InvestigatedScenario::kSameAccount;

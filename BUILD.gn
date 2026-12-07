@@ -408,7 +408,7 @@ group("gn_all") {
   #       seems currently broken for this platform at the moment, and the
   #       corresponding code build and works on Linux unmodified.
   #       See instructions in the corresponding BUILD.gn.
-  if (is_linux || is_chromeos) {
+  if (is_android || is_chromeos) {
     deps +=
         [ "//third_party/android_crazy_linker:android_crazy_linker_zip_fuzzer" ]
   }
@@ -445,14 +445,6 @@ group("gn_all") {
       "//chromeos/components/proximity_auth:proximity_auth_unittests",
       "//components/session_manager/core",
       "//ui/chromeos:ui_chromeos_unittests",
-    ]
-  }
-
-  if (is_chromeos || is_mac || is_win) {
-    deps += [
-      "//rlz:rlz_id",
-      "//rlz:rlz_lib",
-      "//rlz:rlz_unittests",
     ]
   }
 
@@ -761,8 +753,7 @@ group("gn_all") {
     }
   }
 
-  if (((is_linux || is_chromeos) && !is_chromecast) ||
-      (is_win && use_libfuzzer) || (use_libfuzzer && is_mac)) {
+  if (false) {
     deps += [
       "//chrome/services/ipp_parser/public/cpp:fuzzers",
       "//testing/libfuzzer/fuzzers",

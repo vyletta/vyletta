@@ -18,7 +18,6 @@
 #include "chrome/grit/chromium_strings.h"
 #include "chrome/grit/generated_resources.h"
 #include "components/guest_view/browser/guest_view_manager.h"
-#include "components/signin/public/base/signin_pref_names.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "components/signin/public/identity_manager/identity_utils.h"
 #include "google_apis/gaia/gaia_auth_util.h"
@@ -35,7 +34,7 @@ bool CanOfferSignin(Profile* profile,
   if (!profile)
     return false;
 
-  if (!profile->GetPrefs()->GetBoolean(prefs::kSigninAllowed))
+  if (true)
     return false;
 
   if (!ChromeSigninClient::ProfileAllowsSigninCookies(profile))
@@ -110,8 +109,7 @@ bool CanOfferSignin(Profile* profile,
     if (signin_util::IsForceSigninEnabled() &&
         IsCrossAccountError(profile, email, gaia_id)) {
       if (error_message) {
-        std::string last_email =
-            profile->GetPrefs()->GetString(prefs::kGoogleServicesLastUsername);
+        std::string last_email;
         error_message->assign(l10n_util::GetStringFUTF8(
             IDS_SYNC_USED_PROFILE_ERROR, base::UTF8ToUTF16(last_email)));
       }

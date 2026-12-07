@@ -16,10 +16,6 @@ namespace content {
 class NavigationHandle;
 }  // namespace content
 
-namespace safe_browsing {
-class SafeBrowsingDatabaseManager;
-}
-
 namespace subresource_filter {
 
 class SubresourceFilterClient {
@@ -48,11 +44,6 @@ class SubresourceFilterClient {
   virtual void OnAdsViolationTriggered(
       content::RenderFrameHost* rfh,
       mojom::AdsViolation triggered_violation) = 0;
-
-  // Returns the SafeBrowsingDatabaseManager instance associated with this
-  // client, or null if there is no such instance.
-  virtual const scoped_refptr<safe_browsing::SafeBrowsingDatabaseManager>
-  GetSafeBrowsingDatabaseManager() = 0;
 };
 
 }  // namespace subresource_filter

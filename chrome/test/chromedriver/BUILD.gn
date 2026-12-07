@@ -335,11 +335,6 @@ python_library("chromedriver_py_tests") {
   if (is_component_build && is_mac) {
     data_deps += [ "//chrome:chrome_framework" ]
   }
-
-  if (is_win) {
-    # On Windows, the following target produces the final chrome.exe
-    data_deps += [ "//chrome:reorder_imports" ]
-  }
 }
 
 python_library("chromedriver_replay_unittests") {

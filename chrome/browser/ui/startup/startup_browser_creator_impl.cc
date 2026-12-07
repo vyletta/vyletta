@@ -730,7 +730,8 @@ void StartupBrowserCreatorImpl::AddInfoBarsIfNecessary(
   if (command_line_.HasSwitch(switches::kKioskMode))
     return;
 
-  if (HasPendingUncleanExit(browser->profile()))
+  if (HasPendingUncleanExit(browser->profile()) &&
+      !command_line_.HasSwitch("hide-crashed-bubble"))
     SessionCrashedBubble::ShowIfNotOffTheRecordProfile(browser);
 
   // The below info bars are only added to the first profile which is launched.
@@ -752,8 +753,6 @@ void StartupBrowserCreatorImpl::AddInfoBarsIfNecessary(
 
     InfoBarService* infobar_service =
         InfoBarService::FromWebContents(web_contents);
-    if (!google_apis::HasAPIKeyConfigured())
-      GoogleApiKeysInfoBarDelegate::Create(infobar_service);
 
     if (ObsoleteSystem::IsObsoleteNowOrSoon()) {
       PrefService* local_state = g_browser_process->local_state();

@@ -220,14 +220,6 @@
                 </a>
               </div>
             </div>
-            <settings-toggle-button id="offerTranslateOtherLanguages"
-                pref="{{prefs.translate.enabled}}"
-                label="$i18n{offerToEnableTranslate}"
-            <if expr="chromeos">
-                on-settings-boolean-control-change="onTranslateToggleChange_"
-            </if>
-            >
-            </settings-toggle-button>
           </iron-collapse>
           <settings-toggle-button
               id="enableSpellcheckingToggle"

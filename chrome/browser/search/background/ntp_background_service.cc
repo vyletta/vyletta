@@ -61,6 +61,7 @@ void NtpBackgroundService::Shutdown() {
 }
 
 void NtpBackgroundService::FetchCollectionInfo() {
+  return;
   if (collections_loader_ != nullptr)
     return;
   collection_error_info_.ClearError();

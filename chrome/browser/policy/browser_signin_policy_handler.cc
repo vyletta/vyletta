@@ -15,7 +15,6 @@
 #include "components/policy/core/common/policy_map.h"
 #include "components/policy/policy_constants.h"
 #include "components/prefs/pref_value_map.h"
-#include "components/signin/public/base/signin_pref_names.h"
 
 namespace policy {
 BrowserSigninPolicyHandler::BrowserSigninPolicyHandler(Schema chrome_schema)
@@ -54,32 +53,9 @@ void BrowserSigninPolicyHandler::ApplyPolicySettings(const PolicyMap& policies,
       case BrowserSigninMode::kForced:
 #if !defined(OS_LINUX) && !defined(OS_CHROMEOS)
         prefs->SetValue(prefs::kForceBrowserSignin, base::Value(true));
-#endif
-        FALLTHROUGH;
-      case BrowserSigninMode::kEnabled:
-        prefs->SetValue(
-#if defined(OS_ANDROID)
-            // The new kSigninAllowedOnNextStartup pref is only used on Desktop.
-            // Keep the old kSigninAllowed pref for Android until the policy is
-            // fully deprecated in M71 and can be removed.
-            prefs::kSigninAllowed,
 #else
-            prefs::kSigninAllowedOnNextStartup,
+        ;
 #endif
-            base::Value(true));
-        break;
-      case BrowserSigninMode::kDisabled:
-        prefs->SetValue(
-#if defined(OS_ANDROID)
-            // The new kSigninAllowedOnNextStartup pref is only used on Desktop.
-            // Keep the old kSigninAllowed pref for Android until the policy is
-            // fully deprecated in M71 and can be removed.
-            prefs::kSigninAllowed,
-#else
-            prefs::kSigninAllowedOnNextStartup,
-#endif
-            base::Value(false));
-        break;
     }
   }
 }

@@ -9,7 +9,6 @@
 #include "base/stl_util.h"
 #include "build/build_config.h"
 #include "components/prefs/pref_service.h"
-#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
 #include "components/safe_browsing/core/common/safebrowsing_constants.h"
 #include "components/safe_browsing/core/features.h"
 #include "components/signin/public/identity_manager/account_info.h"
@@ -80,7 +79,7 @@ bool RealTimePolicyEngine::IsUserMbbOptedIn(PrefService* pref_service) {
 
 // static
 bool RealTimePolicyEngine::IsUserEpOptedIn(PrefService* pref_service) {
-  return IsEnhancedProtectionEnabled(*pref_service);
+  return false;
 }
 
 // static
@@ -164,9 +163,7 @@ bool RealTimePolicyEngine::CanPerformEnterpriseFullURLLookup(
     return false;
   }
 
-  return pref_service->GetInteger(
-             prefs::kSafeBrowsingEnterpriseRealTimeUrlCheckMode) ==
-         REAL_TIME_CHECK_FOR_MAINFRAME_ENABLED;
+  return false;
 }
 
 // static

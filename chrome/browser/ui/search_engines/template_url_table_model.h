@@ -52,13 +52,15 @@ class TemplateURLTableModel : public ui::TableModel,
   void Add(int index,
            const base::string16& short_name,
            const base::string16& keyword,
-           const std::string& url);
+           const std::string& url,
+           const std::string& suggestions_url);
 
   // Update the entry at the specified index.
   void ModifyTemplateURL(int index,
                          const base::string16& title,
                          const base::string16& keyword,
-                         const std::string& url);
+                         const std::string& url,
+                         const std::string& suggestions_url);
 
   // Reloads the icon at the specified index.
   void ReloadIcon(int index);

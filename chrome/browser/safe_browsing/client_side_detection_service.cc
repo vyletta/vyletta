@@ -25,7 +25,6 @@
 #include "chrome/common/pref_names.h"
 #include "components/prefs/pref_service.h"
 #include "components/safe_browsing/content/common/safe_browsing.mojom.h"
-#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
 #include "components/safe_browsing/core/common/utils.h"
 #include "components/safe_browsing/core/proto/client_model.pb.h"
 #include "components/safe_browsing/core/proto/csd.pb.h"
@@ -82,18 +81,6 @@ ClientSideDetectionService::ClientSideDetectionService(Profile* profile)
     return;
 
   pref_change_registrar_.Init(profile_->GetPrefs());
-  pref_change_registrar_.Add(
-      prefs::kSafeBrowsingEnabled,
-      base::Bind(&ClientSideDetectionService::OnPrefsUpdated,
-                 base::Unretained(this)));
-  pref_change_registrar_.Add(
-      prefs::kSafeBrowsingEnhanced,
-      base::Bind(&ClientSideDetectionService::OnPrefsUpdated,
-                 base::Unretained(this)));
-  pref_change_registrar_.Add(
-      prefs::kSafeBrowsingScoutReportingEnabled,
-      base::Bind(&ClientSideDetectionService::OnPrefsUpdated,
-                 base::Unretained(this)));
 
   // Do an initial check of the prefs.
   OnPrefsUpdated();
@@ -109,10 +96,8 @@ void ClientSideDetectionService::Shutdown() {
 
 void ClientSideDetectionService::OnPrefsUpdated() {
   DCHECK_CURRENTLY_ON(BrowserThread::UI);
-  bool enabled = IsSafeBrowsingEnabled(*profile_->GetPrefs());
-  bool extended_reporting =
-      IsEnhancedProtectionEnabled(*profile_->GetPrefs()) ||
-      IsExtendedReportingEnabled(*profile_->GetPrefs());
+  bool enabled = false;
+  bool extended_reporting = false;
   if (enabled == enabled_ && extended_reporting_ == extended_reporting)
     return;
 
@@ -219,90 +204,8 @@ void ClientSideDetectionService::StartClientReportPhishingRequest(
     const ClientReportPhishingRequestCallback& callback) {
   DCHECK_CURRENTLY_ON(BrowserThread::UI);
 
-  if (!enabled_) {
-    if (!callback.is_null())
-      callback.Run(GURL(request->url()), false);
-    return;
-  }
-
-  // Fill in metadata about which model we used.
-  request->set_model_filename(model_loader_->name());
-  if (is_extended_reporting || is_enhanced_reporting) {
-    if (is_enhanced_reporting) {
-      request->mutable_population()->set_user_population(
-          ChromeUserPopulation::ENHANCED_PROTECTION);
-    } else {
-      request->mutable_population()->set_user_population(
-          ChromeUserPopulation::EXTENDED_REPORTING);
-    }
-  } else {
-    request->mutable_population()->set_user_population(
-        ChromeUserPopulation::SAFE_BROWSING);
-  }
-  request->mutable_population()->set_profile_management_status(
-      GetProfileManagementStatus(
-          g_browser_process->browser_policy_connector()));
-
-  std::string request_data;
-  request->SerializeToString(&request_data);
-
-  net::NetworkTrafficAnnotationTag traffic_annotation =
-      net::DefineNetworkTrafficAnnotation(
-          "safe_browsing_client_side_phishing_detector", R"(
-          semantics {
-            sender: "Safe Browsing Client-Side Phishing Detector"
-            description:
-              "If the client-side phishing detector determines that the "
-              "current page contents are similar to phishing pages, it will "
-              "send a request to Safe Browsing to ask for a final verdict. If "
-              "Safe Browsing agrees the page is dangerous, Chrome will show a "
-              "full-page interstitial warning."
-            trigger:
-              "Whenever the clinet-side detector machine learning model "
-              "computes a phishy-ness score above a threshold, after page-load."
-            data:
-              "Top-level page URL without CGI parameters, boolean and double "
-              "features extracted from DOM, such as the number of resources "
-              "loaded in the page, if certain likely phishing and social "
-              "engineering terms found on the page, etc."
-            destination: GOOGLE_OWNED_SERVICE
-          }
-          policy {
-            cookies_allowed: YES
-            cookies_store: "Safe browsing cookie store"
-            setting:
-              "Users can enable or disable this feature by toggling 'Protect "
-              "you and your device from dangerous sites' in Chrome settings "
-              "under Privacy. This feature is enabled by default."
-            chrome_policy {
-              SafeBrowsingEnabled {
-                policy_options {mode: MANDATORY}
-                SafeBrowsingEnabled: false
-              }
-            }
-          })");
-  auto resource_request = std::make_unique<network::ResourceRequest>();
-  resource_request->url = GetClientReportUrl(kClientReportPhishingUrl);
-  resource_request->method = "POST";
-  resource_request->load_flags = net::LOAD_DISABLE_CACHE;
-  auto loader = network::SimpleURLLoader::Create(std::move(resource_request),
-                                                 traffic_annotation);
-  loader->AttachStringForUpload(request_data, "application/octet-stream");
-  loader->DownloadToStringOfUnboundedSizeUntilCrashAndDie(
-      url_loader_factory_.get(),
-      base::BindOnce(&ClientSideDetectionService::OnURLLoaderComplete,
-                     base::Unretained(this), loader.get()));
-
-  // Remember which callback and URL correspond to the current fetcher object.
-  std::unique_ptr<ClientPhishingReportInfo> info(new ClientPhishingReportInfo);
-  auto* loader_ptr = loader.get();
-  info->loader = std::move(loader);
-  info->callback = callback;
-  info->phishing_url = GURL(request->url());
-  client_phishing_reports_[loader_ptr] = std::move(info);
-
-  // Record that we made a request
-  phishing_report_times_.push(base::Time::Now());
+  if (!callback.is_null())
+    callback.Run(GURL(request->url()), false);
 }
 
 void ClientSideDetectionService::HandlePhishingVerdict(

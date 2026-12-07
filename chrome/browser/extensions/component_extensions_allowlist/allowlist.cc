@@ -26,7 +26,6 @@ namespace extensions {
 
 bool IsComponentExtensionAllowlisted(const std::string& extension_id) {
   const char* const kAllowed[] = {
-    extension_misc::kInAppPaymentsSupportAppId,
     extension_misc::kCastExtensionIdRelease,
     extension_misc::kPdfExtensionId,
 #if defined(OS_CHROMEOS)

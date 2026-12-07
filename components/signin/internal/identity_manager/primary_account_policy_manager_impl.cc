@@ -9,7 +9,6 @@
 #include "components/signin/internal/identity_manager/primary_account_manager.h"
 #include "components/signin/public/base/signin_client.h"
 #include "components/signin/public/base/signin_metrics.h"
-#include "components/signin/public/base/signin_pref_names.h"
 #include "components/signin/public/identity_manager/account_info.h"
 #include "components/signin/public/identity_manager/identity_utils.h"
 
@@ -27,18 +26,7 @@ void PrimaryAccountPolicyManagerImpl::InitializePolicy(
   // local_state can be null during unit tests.
   if (local_state) {
     local_state_pref_registrar_.Init(local_state);
-    local_state_pref_registrar_.Add(
-        prefs::kGoogleServicesUsernamePattern,
-        base::BindRepeating(&PrimaryAccountPolicyManagerImpl::
-                                OnGoogleServicesUsernamePatternChanged,
-                            weak_pointer_factory_.GetWeakPtr(),
-                            primary_account_manager));
   }
-  signin_allowed_.Init(
-      prefs::kSigninAllowed, client_->GetPrefs(),
-      base::BindRepeating(
-          &PrimaryAccountPolicyManagerImpl::OnSigninAllowedPrefChanged,
-          base::Unretained(this), primary_account_manager));
 
   CoreAccountInfo account_info =
       primary_account_manager->GetAuthenticatedAccountInfo();
@@ -81,7 +69,7 @@ void PrimaryAccountPolicyManagerImpl::OnGoogleServicesUsernamePatternChanged(
 }
 
 bool PrimaryAccountPolicyManagerImpl::IsSigninAllowed() const {
-  return signin_allowed_.GetValue();
+  return false;
 }
 
 void PrimaryAccountPolicyManagerImpl::OnSigninAllowedPrefChanged(

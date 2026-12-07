@@ -812,6 +812,9 @@ extern const char kMarkHttpAsWarningAndDangerousOnFormEdits[];
 extern const char kMediaHistoryName[];
 extern const char kMediaHistoryDescription[];
 
+extern const char kMaxConnectionsPerHostName[];
+extern const char kMaxConnectionsPerHostDescription[];
+
 extern const char kMediaRouterCastAllowAllIPsName[];
 extern const char kMediaRouterCastAllowAllIPsDescription[];
 

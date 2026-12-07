@@ -84,14 +84,6 @@ Polymer({
     showClearBrowsingDataDialog_: Boolean,
 
     /** @private */
-    enableSafeBrowsingSubresourceFilter_: {
-      type: Boolean,
-      value() {
-        return loadTimeData.getBoolean('enableSafeBrowsingSubresourceFilter');
-      }
-    },
-
-    /** @private */
     cookieSettingDescription_: String,
 
     /** @private */

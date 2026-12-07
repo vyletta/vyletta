@@ -18,7 +18,9 @@ namespace extensions {
 ExtensionMigrator::ExtensionMigrator(Profile* profile,
                                      const std::string& old_id,
                                      const std::string& new_id)
-    : profile_(profile), old_id_(old_id), new_id_(new_id) {}
+    : profile_(profile), old_id_(old_id), new_id_(new_id) {
+    chrome_blank_ = GURL("chrome://blank/");
+}
 
 ExtensionMigrator::~ExtensionMigrator() {
 }
@@ -31,7 +33,7 @@ void ExtensionMigrator::StartLoading() {
   if (should_have_extension) {
     std::unique_ptr<base::DictionaryValue> entry(new base::DictionaryValue);
     entry->SetKey(ExternalProviderImpl::kExternalUpdateUrl,
-                  base::Value(extension_urls::GetWebstoreUpdateUrl().spec()));
+                  base::Value(chrome_blank_.spec()));
 
     prefs->SetWithoutPathExpansion(new_id_, std::move(entry));
   }

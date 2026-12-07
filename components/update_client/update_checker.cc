@@ -126,6 +126,7 @@ void UpdateCheckerImpl::CheckForUpdates(
     const base::flat_map<std::string, std::string>& additional_attributes,
     bool enabled_component_updates,
     UpdateCheckCallback update_check_callback) {
+  return;
   DCHECK(thread_checker_.CalledOnValidThread());
 
   ids_checked_ = ids_checked;

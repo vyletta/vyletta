@@ -28,6 +28,7 @@
  *            modelIndex: number,
  *            name: string,
  *            url: string,
+ *            suggestionsUrl: string,
  *            urlLocked: boolean}}
  * @see chrome/browser/ui/webui/settings/search_engine_manager_handler.cc
  */
@@ -60,8 +61,10 @@ cr.define('settings', function() {
      * @param {string} searchEngine
      * @param {string} keyword
      * @param {string} queryUrl
+     * @param {string} suggestionsUrl
      */
-    searchEngineEditCompleted(searchEngine, keyword, queryUrl) {}
+    searchEngineEditCompleted(
+        searchEngine, keyword, queryUrl, suggestionsUrl) {}
 
     /** @return {!Promise<!SearchEnginesInfo>} */
     getSearchEnginesList() {}
@@ -99,11 +102,12 @@ cr.define('settings', function() {
     }
 
     /** @override */
-    searchEngineEditCompleted(searchEngine, keyword, queryUrl) {
+    searchEngineEditCompleted(searchEngine, keyword, queryUrl, suggestionsUrl) {
       chrome.send('searchEngineEditCompleted', [
         searchEngine,
         keyword,
         queryUrl,
+        suggestionsUrl
       ]);
     }
 

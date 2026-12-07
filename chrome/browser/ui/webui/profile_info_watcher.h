@@ -45,8 +45,6 @@ class ProfileInfoWatcher : public ProfileAttributesStorage::Observer {
   // Called when the authenticated username changes.
   base::Closure callback_;
 
-  BooleanPrefMember signin_allowed_pref_;
-
   DISALLOW_COPY_AND_ASSIGN(ProfileInfoWatcher);
 };
 

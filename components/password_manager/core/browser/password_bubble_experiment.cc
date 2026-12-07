@@ -16,7 +16,6 @@
 #include "components/pref_registry/pref_registry_syncable.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
-#include "components/signin/public/base/signin_pref_names.h"
 #include "components/sync/driver/sync_service.h"
 #include "components/sync/driver/sync_user_settings.h"
 
@@ -70,9 +69,6 @@ bool ShouldShowChromeSignInPasswordPromo(
           password_manager::features::kEnablePasswordsAccountStorage)) {
     return false;
   }
-
-  if (!prefs->GetBoolean(prefs::kSigninAllowed))
-    return false;
 
   if (!sync_service ||
       sync_service->HasDisableReason(

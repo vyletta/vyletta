@@ -26,7 +26,6 @@
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/scoped_user_pref_update.h"
 #include "components/signin/internal/identity_manager/account_info_util.h"
-#include "components/signin/public/base/signin_pref_names.h"
 #include "components/signin/public/base/signin_switches.h"
 #include "ui/gfx/image/image.h"
 
@@ -115,9 +114,6 @@ AccountTrackerService::~AccountTrackerService() {
 
 // static
 void AccountTrackerService::RegisterPrefs(PrefRegistrySimple* registry) {
-  registry->RegisterListPref(prefs::kAccountInfo);
-  registry->RegisterIntegerPref(prefs::kAccountIdMigrationState,
-                                AccountTrackerService::MIGRATION_NOT_STARTED);
 }
 
 void AccountTrackerService::Initialize(PrefService* pref_service,
@@ -188,11 +184,7 @@ AccountInfo AccountTrackerService::FindAccountInfoByEmail(
 
 // static
 bool AccountTrackerService::IsMigrationSupported() {
-#if defined(OS_CHROMEOS)
-  return base::FeatureList::IsEnabled(switches::kAccountIdMigration);
-#else
-  return true;
-#endif
+  return false;
 }
 
 AccountTrackerService::AccountIdMigrationState
@@ -400,14 +392,12 @@ AccountTrackerService::ComputeNewMigrationState() const {
 
 void AccountTrackerService::SetMigrationState(AccountIdMigrationState state) {
   DCHECK(state != MIGRATION_DONE || IsMigrationDone());
-  pref_service_->SetInteger(prefs::kAccountIdMigrationState, state);
 }
 
 // static
 AccountTrackerService::AccountIdMigrationState
 AccountTrackerService::GetMigrationState(const PrefService* pref_service) {
-  return static_cast<AccountTrackerService::AccountIdMigrationState>(
-      pref_service->GetInteger(prefs::kAccountIdMigrationState));
+  return MIGRATION_NOT_STARTED;
 }
 
 base::FilePath AccountTrackerService::GetImagePathFor(
@@ -465,24 +455,7 @@ void AccountTrackerService::OnAccountImageUpdated(
     const CoreAccountId& account_id,
     const std::string& image_url_with_size,
     bool success) {
-  if (!success || !pref_service_)
-    return;
-
-  base::DictionaryValue* dict = nullptr;
-  ListPrefUpdate update(pref_service_, prefs::kAccountInfo);
-  for (size_t i = 0; i < update->GetSize(); ++i, dict = nullptr) {
-    if (update->GetDictionary(i, &dict)) {
-      std::string value;
-      if (dict->GetString(kAccountKeyPath, &value) &&
-          value == account_id.ToString())
-        break;
-    }
-  }
-
-  if (!dict) {
-    return;
-  }
-  dict->SetString(kLastDownloadedImageURLWithSizePath, image_url_with_size);
+  return;
 }
 
 void AccountTrackerService::RemoveAccountImageFromDisk(
@@ -494,11 +467,10 @@ void AccountTrackerService::RemoveAccountImageFromDisk(
 }
 
 void AccountTrackerService::LoadFromPrefs() {
-  const base::ListValue* list = pref_service_->GetList(prefs::kAccountInfo);
   std::set<CoreAccountId> to_remove;
-  for (size_t i = 0; i < list->GetSize(); ++i) {
+  if (false) {
     const base::DictionaryValue* dict;
-    if (list->GetDictionary(i, &dict)) {
+    while (false) {
       std::string value;
       if (dict->GetString(kAccountKeyPath, &value)) {
         // Ignore incorrectly persisted non-canonical account ids.
@@ -580,13 +552,11 @@ void AccountTrackerService::LoadFromPrefs() {
 }
 
 void AccountTrackerService::SaveToPrefs(const AccountInfo& account_info) {
-  if (!pref_service_)
-    return;
+  return;
 
   base::DictionaryValue* dict = nullptr;
-  ListPrefUpdate update(pref_service_, prefs::kAccountInfo);
-  for (size_t i = 0; i < update->GetSize(); ++i, dict = nullptr) {
-    if (update->GetDictionary(i, &dict)) {
+  if (false) {
+    while (false) {
       std::string value;
       if (dict->GetString(kAccountKeyPath, &value) &&
           value == account_info.account_id.ToString())
@@ -596,9 +566,6 @@ void AccountTrackerService::SaveToPrefs(const AccountInfo& account_info) {
 
   if (!dict) {
     dict = new base::DictionaryValue();
-    update->Append(base::WrapUnique(dict));
-    // |dict| is invalidated at this point, so it needs to be reset.
-    update->GetDictionary(update->GetSize() - 1, &dict);
     dict->SetString(kAccountKeyPath, account_info.account_id.ToString());
   }
 
@@ -622,14 +589,12 @@ void AccountTrackerService::RemoveFromPrefs(const AccountInfo& account_info) {
   if (!pref_service_)
     return;
 
-  ListPrefUpdate update(pref_service_, prefs::kAccountInfo);
-  for (size_t i = 0; i < update->GetSize(); ++i) {
+  if (false) {
     base::DictionaryValue* dict = nullptr;
-    if (update->GetDictionary(i, &dict)) {
+    while (false) {
       std::string value;
       if (dict->GetString(kAccountKeyPath, &value) &&
           value == account_info.account_id.ToString()) {
-        update->Remove(i, nullptr);
         break;
       }
     }

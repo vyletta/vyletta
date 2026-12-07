@@ -120,7 +120,6 @@ void RegisterComponentsForUpdate(bool is_off_the_record_profile,
   whitelist_installer->RegisterComponents();
 #endif
 
-  RegisterSubresourceFilterComponent(cus);
   RegisterFlocComponent(cus, g_browser_process->floc_blocklist_service(),
                         g_browser_process->floc_sorting_lsh_clusters_service());
   RegisterOnDeviceHeadSuggestComponent(
@@ -160,7 +159,6 @@ void RegisterComponentsForUpdate(bool is_off_the_record_profile,
   // on chromium build bots, it is always registered here and
   // RegisterSwReporterComponent() has support for running only in official
   // builds or tests.
-  RegisterSwReporterComponent(cus);
 #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
   RegisterThirdPartyModuleListComponent(cus);
 #endif  // BUILDFLAG(GOOGLE_CHROME_BRANDING)

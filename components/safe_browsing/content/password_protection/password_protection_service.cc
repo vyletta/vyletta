@@ -437,8 +437,7 @@ PasswordProtectionService::MaybeCreateNavigationThrottle(
 
 bool PasswordProtectionService::IsWarningEnabled(
     ReusedPasswordAccountType password_type) {
-  return GetPasswordProtectionWarningTriggerPref(password_type) ==
-         PHISHING_REUSE;
+  return false;
 }
 
 // static
