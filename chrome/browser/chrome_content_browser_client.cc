@@ -558,6 +558,7 @@
 #if BUILDFLAG(ENABLE_PLUGINS)
 #include "chrome/browser/plugins/chrome_content_browser_client_plugins_part.h"
 #include "chrome/browser/plugins/flash_download_interception.h"
+#include "chrome/browser/plugins/flash_settings_redirect.h"
 #include "chrome/browser/plugins/plugin_response_interceptor_url_loader_throttle.h"
 #endif
 
@@ -4778,6 +4779,10 @@ ChromeContentBrowserClient::WillCreateURLLoaderRequestInterceptors(
   interceptors.push_back(
       std::make_unique<offline_pages::OfflinePageURLLoaderRequestInterceptor>(
           navigation_ui_data, frame_tree_node_id));
+#endif
+
+#if BUILDFLAG(ENABLE_PLUGINS)
+  interceptors.push_back(std::make_unique<FlashSettingsRedirect>());
 #endif
 
   if (base::FeatureList::IsEnabled(features::kIsolatePrerenders)) {

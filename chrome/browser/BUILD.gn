@@ -5734,6 +5734,8 @@ static_library("browser") {
       "plugins/flash_deprecation_infobar_delegate.h",
       "plugins/flash_download_interception.cc",
       "plugins/flash_download_interception.h",
+      "plugins/flash_settings_redirect.cc",
+      "plugins/flash_settings_redirect.h",
       "plugins/flash_permission_context.cc",
       "plugins/flash_permission_context.h",
       "plugins/flash_temporary_permission_tracker.cc",
