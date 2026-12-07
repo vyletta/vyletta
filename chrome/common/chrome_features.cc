@@ -372,7 +372,7 @@ const base::Feature kExternalExtensionDefaultButtonControl{
 // Show Flash deprecation warning to users who have manually enabled Flash.
 // https://crbug.com/918428
 const base::Feature kFlashDeprecationWarning{"FlashDeprecationWarning",
-                                             base::FEATURE_ENABLED_BY_DEFAULT};
+                                             base::FEATURE_DISABLED_BY_DEFAULT};
 #endif
 
 // Enables or disables the FlocIdComputed event logging, which happens when a

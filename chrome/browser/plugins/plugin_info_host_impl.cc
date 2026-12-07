@@ -251,8 +251,11 @@ void PluginInfoHostImpl::Context::DecidePluginStatus(
     if (plugin_setting == CONTENT_SETTING_BLOCK) {
       *status = is_managed ? chrome::mojom::PluginStatus::kBlockedByPolicy
                            : chrome::mojom::PluginStatus::kBlockedNoLoading;
-    }
-    return;
+    } else if (plugin_setting == CONTENT_SETTING_ALLOW) {
+	  *status = chrome::mojom::PluginStatus::kAllowed;
+	} else {
+      return;
+	}
   }
 
 #if BUILDFLAG(ENABLE_PLUGINS)
@@ -287,9 +290,7 @@ void PluginInfoHostImpl::Context::DecidePluginStatus(
   }
 #endif  // BUILDFLAG(ENABLE_EXTENSIONS)
 
-  if (plugin_setting == CONTENT_SETTING_DETECT_IMPORTANT_CONTENT ||
-      (plugin_setting == CONTENT_SETTING_ALLOW &&
-       !run_all_flash_in_allow_mode_.GetValue())) {
+  if (plugin_setting == CONTENT_SETTING_DETECT_IMPORTANT_CONTENT) {
     *status = chrome::mojom::PluginStatus::kPlayImportantContent;
   } else if (plugin_setting == CONTENT_SETTING_BLOCK) {
     *status = is_managed ? chrome::mojom::PluginStatus::kBlockedByPolicy
@@ -354,15 +355,10 @@ bool PluginInfoHostImpl::Context::FindEnabledPlugin(
     // Otherwise, we only found disabled plugins, so we take the first one.
     i = 0;
     *status = chrome::mojom::PluginStatus::kDisabled;
-
-    // Special case for Flash: this is our Prefer HTML over Plugins logic.
+  } else {
     if (matching_plugins[0].name ==
         base::ASCIIToUTF16(content::kFlashPluginName)) {
       *status = chrome::mojom::PluginStatus::kFlashHiddenPreferHtml;
-
-      // In the Prefer HTML case, the plugin is actually enabled, but hidden.
-      // It will still be blocked in the body of DecidePluginStatus.
-      enabled = true;
     }
   }
 

@@ -479,9 +479,6 @@
         <settings-subpage page-title="$i18n{siteSettingsFlash}"
             search-label="$i18n{siteSettingsAllSitesSearch}"
             search-term="{{searchFilter_}}">
-          <div class="cr-row first no-outline">
-            $i18n{siteSettingsFlashPermissionsEphemeral}
-          </div>
           <div class="cr-row-gap cr-secondary-text"
               hidden="[[!pluginsHasDiscardedExceptions_]]">
             $i18nRaw{warningAboutIgnoredWildcardedPatternsForFlash}
@@ -501,22 +498,20 @@
           <template is="dom-if" if="[[!enableContentSettingsRedesign_]]">
             <category-default-setting
                 category="[[ContentSettingsTypes.PLUGINS]]"
-                toggle-off-label="$i18n{siteSettingsFlashBlockRecommended}"
-                toggle-on-label="$i18n{siteSettingsFlashAskFirst}">
+                toggle-off-label="$i18n{siteSettingsFlashEnable}"
+                toggle-on-label="$i18n{siteSettingsFlashEnable}">
             </category-default-setting>
           </template>
-<if expr="chromeos">
           <a class="cr-row inherit-color no-outline" tabindex="-1"
               target="_blank"
               href="https://www.macromedia.com/support/documentation/en/flashplayer/help/settings_manager07.html">
-            <div class="flex">$i18n{adobeFlashStorage}</div>
+            <div class="flex">$i18n{adobeFlashGlobalSettings}</div>
             <cr-icon-button class="icon-external"
-                aria-label="$i18n{adobeFlashStorage}"></cr-icon-button>
+                aria-label="$i18n{adobeFlashGlobalSettings}"></cr-icon-button>
           </a>
-</if>
           <category-setting-exceptions
               category="[[ContentSettingsTypes.PLUGINS]]"
-              block-header="$i18n{siteSettingsBlock}" read-only-list
+              block-header="$i18n{siteSettingsBlock}"
               search-filter="[[searchFilter_]]"
               site-lists-have-discarded-exceptions="{{pluginsHasDiscardedExceptions_}}">
           </category-setting-exceptions>

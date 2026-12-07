@@ -339,6 +339,21 @@ bool GetSystemPepperFlash(content::PepperPluginInfo* plugin) {
 
   return TryCreatePepperFlashInfo(flash_filename, plugin);
 }
+
+bool GetBundledPepperFlash(content::PepperPluginInfo* plugin) {
+  base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();
+  // Do not try and find System Pepper Flash if there is a specific path on
+  // the commmand-line.
+  if (command_line->HasSwitch(switches::kPpapiFlashPath))
+    return false;
+
+  base::FilePath flash_filename;
+  if (!base::PathService::Get(chrome::FILE_PEPPER_FLASH_PLUGIN,
+                              &flash_filename))
+    return false;
+
+  return TryCreatePepperFlashInfo(flash_filename, plugin);
+}
 #endif  //  BUILDFLAG(ENABLE_PLUGINS)
 
 #if (BUILDFLAG(BUNDLE_WIDEVINE_CDM) ||            \
@@ -575,6 +590,10 @@ void ChromeContentClient::AddPepperPlugins(
   auto command_line_flash = std::make_unique<content::PepperPluginInfo>();
   if (GetCommandLinePepperFlash(command_line_flash.get()))
     flash_versions.push_back(std::move(command_line_flash));
+
+  auto bundled_flash = std::make_unique<content::PepperPluginInfo>();
+  if (GetBundledPepperFlash(bundled_flash.get()))
+	flash_versions.push_back(std::move(bundled_flash));
 
   auto system_flash = std::make_unique<content::PepperPluginInfo>();
   if (GetSystemPepperFlash(system_flash.get()))

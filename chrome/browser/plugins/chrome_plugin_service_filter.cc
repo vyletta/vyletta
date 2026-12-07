@@ -223,7 +223,7 @@ bool ChromePluginServiceFilter::IsPluginAvailable(
           main_frame_origin.GetURL());
     }
 
-    return false;
+    return true;
   }
 
   return true;

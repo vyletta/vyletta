@@ -233,8 +233,8 @@ function getCategoryItemMap() {
       id: Id.PLUGINS,
       label: 'siteSettingsFlash',
       icon: 'cr:extension',
-      enabledLabel: 'siteSettingsFlashAskFirst',
-      disabledLabel: 'siteSettingsFlashBlock',
+      enabledLabel: 'siteSettingsFlashIsEnabled',
+      disabledLabel: 'siteSettingsFlashIsDisabled',
     },
     {
       route: routes.SITE_SETTINGS_POPUPS,

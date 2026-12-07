@@ -287,10 +287,6 @@ PermissionPromptBubbleView::GetDisplayNameOrOrigin() const {
 base::Optional<base::string16> PermissionPromptBubbleView::GetExtraText()
     const {
   switch (visible_requests_[0]->GetContentSettingsType()) {
-    case ContentSettingsType::PLUGINS:
-      // TODO(crbug.com/1058401): Remove this warning text once flash is
-      // deprecated.
-      return l10n_util::GetStringUTF16(IDS_FLASH_PERMISSION_WARNING_FRAGMENT);
     case ContentSettingsType::STORAGE_ACCESS:
       return l10n_util::GetStringFUTF16(
           IDS_STORAGE_ACCESS_PERMISSION_EXPLANATION,
