@@ -42,11 +42,39 @@ void IndirectCall(FuncType* func) {
   (*func)();
 }
 
+using RaiseFailFastExceptionFn = VOID(WINAPI*)(
+    _In_opt_ PEXCEPTION_RECORD ExceptionRecord,
+    _In_opt_ PCONTEXT ContextRecord,
+    _In_ DWORD Flags);
+
+RaiseFailFastExceptionFn ResolveRaiseFailFastException() {
+  HMODULE kernel32 = GetModuleHandleW(L"kernel32.dll");
+  if (!kernel32) {
+    return nullptr;
+  }
+  return reinterpret_cast<RaiseFailFastExceptionFn>(
+      reinterpret_cast<void*>(
+          GetProcAddress(kernel32, "RaiseFailFastException")));
+}
+
+RaiseFailFastExceptionFn GetRaiseFailFastException() {
+  static const RaiseFailFastExceptionFn fn = ResolveRaiseFailFastException();
+  return fn;
+}
+
 void CreateSyntheticHeapCorruption() {
   EXCEPTION_RECORD record = {};
   record.ExceptionCode = STATUS_HEAP_CORRUPTION;
-  RaiseFailFastException(&record, nullptr,
-                         FAIL_FAST_GENERATE_EXCEPTION_ADDRESS);
+  record.ExceptionFlags = EXCEPTION_NONCONTINUABLE;
+
+  if (auto raise_fail_fast = GetRaiseFailFastException()) {
+    raise_fail_fast(&record, nullptr, FAIL_FAST_GENERATE_EXCEPTION_ADDRESS);
+  } else {
+    RaiseException(STATUS_HEAP_CORRUPTION, EXCEPTION_NONCONTINUABLE, 0, nullptr);
+
+    SetUnhandledExceptionFilter(nullptr);
+    TerminateProcess(GetCurrentProcess(), STATUS_HEAP_CORRUPTION);
+  }
 }
 
 }  // namespace
