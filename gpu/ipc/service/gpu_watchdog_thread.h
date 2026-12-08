@@ -20,6 +20,10 @@
 #include "ui/gfx/native_widget_types.h"
 #include "ui/gl/progress_reporter.h"
 
+#if defined(OS_WIN) 
+#include <Windows.h>
+#endif
+
 namespace gpu {
 
 // These values are persisted to logs. Entries should not be renumbered and
@@ -241,7 +245,7 @@ class GPU_IPC_SERVICE_EXPORT GpuWatchdogThreadImplV1
 
   // This measures the time that the system has been running, in units of 100
   // ns.
-  ULONGLONG arm_interrupt_time_;
+  ULARGE_INTEGER arm_interrupt_time_;
 #endif
 
   // Time after which it's assumed that the computer has been suspended since

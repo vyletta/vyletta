@@ -29,6 +29,11 @@
 
 #if defined(OS_WIN)
 #include <windows.h>
+typedef struct _LEGACY_KSYSTEM_TIME {
+    ULONG LowPart;
+    LONG  High1Time;
+    LONG  High2Time;
+} LEGACY_KSYSTEM_TIME;
 #endif
 
 namespace gpu {
@@ -313,7 +318,17 @@ void GpuWatchdogThreadImplV1::OnCheck(bool after_suspend) {
 #if defined(OS_WIN)
   arm_cpu_time_ = GetWatchedThreadTime();
 
-  QueryUnbiasedInterruptTime(&arm_interrupt_time_);
+  const volatile LEGACY_KSYSTEM_TIME* interruptTime =
+    reinterpret_cast<const volatile LEGACY_KSYSTEM_TIME*>(0x7FFE0008ULL);
+
+  for (;;) {
+    arm_interrupt_time_.HighPart = interruptTime->High1Time;
+    arm_interrupt_time_.LowPart  = interruptTime->LowPart;
+    if (arm_interrupt_time_.HighPart == interruptTime->High2Time) {
+      break;
+    }
+    YieldProcessor();
+  }
 #endif
 
   check_time_ = base::Time::Now();
@@ -400,12 +415,22 @@ void GpuWatchdogThreadImplV1::DeliberatelyTerminateToRecoverFromHang() {
 // Store variables so they're available in crash dumps to help determine the
 // cause of any hang.
 #if defined(OS_WIN)
-  ULONGLONG fire_interrupt_time;
-  QueryUnbiasedInterruptTime(&fire_interrupt_time);
+  ULARGE_INTEGER fire_interrupt_time;
+  const volatile LEGACY_KSYSTEM_TIME* interruptTime =
+    reinterpret_cast<const volatile LEGACY_KSYSTEM_TIME*>(0x7FFE0008ULL);
+
+  for (;;) {
+    fire_interrupt_time.HighPart = interruptTime->High1Time;
+    fire_interrupt_time.LowPart  = interruptTime->LowPart;
+    if (fire_interrupt_time.HighPart == interruptTime->High2Time) {
+      break;
+    }
+    YieldProcessor();
+  }
 
   // This is the time since the watchdog was armed, in 100ns intervals,
   // ignoring time where the computer is suspended.
-  ULONGLONG interrupt_delay = fire_interrupt_time - arm_interrupt_time_;
+  ULONGLONG interrupt_delay = fire_interrupt_time.QuadPart - arm_interrupt_time_.QuadPart;
 
   base::debug::Alias(&interrupt_delay);
   base::debug::Alias(&current_cpu_time);
