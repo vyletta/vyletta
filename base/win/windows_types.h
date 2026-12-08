@@ -135,6 +135,29 @@ struct CHROME_CONDITION_VARIABLE {
   PVOID Ptr;
 };
 
+struct CHROME_CRITICAL_SECTION {
+    struct {
+        WORD Type;
+        WORD CreatorBackTraceIndex;
+        struct CHROME_CRITICAL_SECTION* CriticalSection;
+        struct {
+            PVOID Flink;
+            PVOID Blink;
+        } ProcessLocksList;
+        ULONG EntryCount;
+        ULONG ContentionCount;
+        ULONG Flags;
+        WORD CreatorBackTraceIndexHigh;
+        WORD SpareUSHORT;
+    } DebugInfo;
+
+    LONG LockCount;
+    LONG RecursionCount;
+    HANDLE OwningThread;        // from the thread's ClientId->UniqueThread
+    HANDLE LockSemaphore;
+    ULONG_PTR SpinCount;        // force size on 64-bit systems when packed
+};
+
 // Define some commonly used Windows constants. Note that the layout of these
 // macros - including internal spacing - must be 100% consistent with windows.h.
 
@@ -220,6 +243,16 @@ struct CHROME_CONDITION_VARIABLE {
 WINBASEAPI _Releases_exclusive_lock_(*SRWLock) VOID WINAPI
     ReleaseSRWLockExclusive(_Inout_ PSRWLOCK SRWLock);
 WINBASEAPI BOOLEAN WINAPI TryAcquireSRWLockExclusive(_Inout_ PSRWLOCK SRWLock);
+
+typedef struct _RTL_CRITICAL_SECTION *PCRITICAL_SECTION;
+typedef struct _RTL_CRITICAL_SECTION *LPCRITICAL_SECTION;
+
+WINBASEAPI VOID WINAPI LeaveCriticalSection(_Inout_ LPCRITICAL_SECTION lpCriticalSection);
+WINBASEAPI BOOL WINAPI TryEnterCriticalSection(_Inout_ LPCRITICAL_SECTION lpCriticalSection);
+
+typedef struct _RTL_CONDITION_VARIABLE *PCONDITION_VARIABLE;
+
+WINBASEAPI BOOL WINAPI SleepConditionVariableCS(PCONDITION_VARIABLE ConditionVariable, PCRITICAL_SECTION CriticalSection, DWORD dwMilliseconds);
 
 // Needed to support protobuf's GetMessage macro magic.
 WINUSERAPI BOOL WINAPI GetMessageW(_Out_ LPMSG lpMsg,

@@ -42,7 +42,7 @@ class BASE_EXPORT LockImpl {
   friend class base::win::internal::ScopedHandleVerifier;
 
 #if defined(OS_WIN)
-  using NativeHandle = CHROME_SRWLOCK;
+  using NativeHandle = struct CHROME_CRITICAL_SECTION;
 #elif defined(OS_POSIX) || defined(OS_FUCHSIA)
   using NativeHandle = pthread_mutex_t;
 #endif
@@ -96,12 +96,12 @@ void LockImpl::Lock() {
 
 #if defined(OS_WIN)
 bool LockImpl::Try() {
-  return !!::TryAcquireSRWLockExclusive(
-      reinterpret_cast<PSRWLOCK>(&native_handle_));
+  return !!::TryEnterCriticalSection(
+      reinterpret_cast<PCRITICAL_SECTION>(&native_handle_));
 }
 
 void LockImpl::Unlock() {
-  ::ReleaseSRWLockExclusive(reinterpret_cast<PSRWLOCK>(&native_handle_));
+  ::LeaveCriticalSection(reinterpret_cast<PCRITICAL_SECTION>(&native_handle_));
 }
 
 #elif defined(OS_POSIX) || defined(OS_FUCHSIA)
