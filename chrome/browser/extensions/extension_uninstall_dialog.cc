@@ -177,20 +177,11 @@ GURL ExtensionUninstallDialog::GetLaunchURL() const {
 }
 
 bool ExtensionUninstallDialog::ShouldShowCheckbox() const {
-  return ShouldShowReportAbuseCheckbox() || ShouldShowRemoveDataCheckbox();
+  return ShouldShowRemoveDataCheckbox();
 }
 
 base::string16 ExtensionUninstallDialog::GetCheckboxLabel() const {
   DCHECK(ShouldShowCheckbox());
-
-  if (ShouldShowReportAbuseCheckbox()) {
-    return triggering_extension_.get()
-               ? l10n_util::GetStringFUTF16(
-                     IDS_EXTENSION_PROMPT_UNINSTALL_REPORT_ABUSE_FROM_EXTENSION,
-                     base::UTF8ToUTF16(extension_->name()))
-               : l10n_util::GetStringUTF16(
-                     IDS_EXTENSION_PROMPT_UNINSTALL_REPORT_ABUSE);
-  }
 
   DCHECK(ShouldShowRemoveDataCheckbox());
   return l10n_util::GetStringFUTF16(
@@ -202,10 +193,7 @@ base::string16 ExtensionUninstallDialog::GetCheckboxLabel() const {
 void ExtensionUninstallDialog::OnDialogClosed(CloseAction action) {
   // We don't want to artificially weight any of the options, so only record if
   // a checkbox was shown.
-  if (ShouldShowReportAbuseCheckbox()) {
-    UMA_HISTOGRAM_ENUMERATION("Extensions.UninstallDialogAction", action,
-                              CLOSE_ACTION_LAST);
-  } else if (ShouldShowRemoveDataCheckbox()) {
+  if (ShouldShowRemoveDataCheckbox()) {
     // TODO(crbug.com/1065748): Delete Webapp recording in extensions dialog.
     UMA_HISTOGRAM_ENUMERATION("Webapp.UninstallDialogAction", action,
                               CLOSE_ACTION_LAST);
@@ -216,10 +204,6 @@ void ExtensionUninstallDialog::OnDialogClosed(CloseAction action) {
   switch (action) {
     case CLOSE_ACTION_UNINSTALL_AND_CHECKBOX_CHECKED:
       success = Uninstall(&error);
-      base::RecordAction(base::UserMetricsAction(
-          "Extensions.UninstallDialogReportAbuseChecked"));
-      base::RecordAction(
-          base::UserMetricsAction("Extensions.UninstallDialogRemoveClick"));
       if (ShouldShowRemoveDataCheckbox()) {
         content::ClearSiteData(
             base::BindRepeating(
@@ -230,13 +214,6 @@ void ExtensionUninstallDialog::OnDialogClosed(CloseAction action) {
             url::Origin::Create(GetLaunchURL()), true /*clear_cookies*/,
             true /*clear_storage*/, true /*clear_cache*/,
             false /*avoid_closing_connections*/, base::DoNothing());
-      } else {
-        // If the extension specifies a custom uninstall page via
-        // chrome.runtime.setUninstallURL, then at uninstallation its uninstall
-        // page opens. To ensure that the CWS Report Abuse page is the active
-        // tab at uninstallation, HandleReportAbuse() is called after
-        // Uninstall().
-        HandleReportAbuse();
       }
       break;
     case CLOSE_ACTION_UNINSTALL:
@@ -273,19 +250,6 @@ bool ExtensionUninstallDialog::Uninstall(base::string16* error) {
   }
   *error = base::ASCIIToUTF16(kExtensionRemovedError);
   return false;
-}
-
-void ExtensionUninstallDialog::HandleReportAbuse() {
-  NavigateParams params(
-      profile_,
-      extension_urls::GetWebstoreReportAbuseUrl(extension_->id(), kReferrerId),
-      ui::PAGE_TRANSITION_LINK);
-  params.disposition = WindowOpenDisposition::NEW_FOREGROUND_TAB;
-  Navigate(&params);
-}
-
-bool ExtensionUninstallDialog::ShouldShowReportAbuseCheckbox() const {
-  return ManifestURL::UpdatesFromGallery(extension_.get());
 }
 
 bool ExtensionUninstallDialog::ShouldShowRemoveDataCheckbox() const {

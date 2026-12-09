@@ -626,13 +626,11 @@ void ExtensionInfoGenerator::CreateExtensionInfoHelper(
   }
 
   // Location.
-  if (extension.location() == Manifest::INTERNAL &&
-      ManifestURL::UpdatesFromGallery(&extension)) {
+  if (extension.location() == Manifest::INTERNAL) {
     info->location = developer::LOCATION_FROM_STORE;
   } else if (Manifest::IsUnpackedLocation(extension.location())) {
     info->location = developer::LOCATION_UNPACKED;
-  } else if (Manifest::IsExternalLocation(extension.location()) &&
-             ManifestURL::UpdatesFromGallery(&extension)) {
+  } else if (Manifest::IsExternalLocation(extension.location())) {
     info->location = developer::LOCATION_THIRD_PARTY;
   } else {
     info->location = developer::LOCATION_UNKNOWN;

@@ -104,7 +104,7 @@ void ExternalInstallManager::AddExternalInstallError(const Extension* extension,
     return;
 
   ExternalInstallError::AlertType alert_type =
-      (ManifestURL::UpdatesFromGallery(extension) && !is_new_profile)
+      !is_new_profile
           ? ExternalInstallError::BUBBLE_ALERT
           : ExternalInstallError::MENU_ALERT;
 

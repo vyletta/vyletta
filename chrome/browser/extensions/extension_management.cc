@@ -200,9 +200,9 @@ bool ExtensionManagement::IsOffstoreInstallAllowed(
     const GURL& referrer_url) const {
   const base::CommandLine& command_line =
       *base::CommandLine::ForCurrentProcess();
-  if (command_line.HasSwitch("extension-mime-request-handling") &&
-      command_line.GetSwitchValueASCII("extension-mime-request-handling") ==
-      "always-prompt-for-install") {
+  if (!command_line.HasSwitch("extension-mime-request-handling") ||
+      command_line.GetSwitchValueASCII("extension-mime-request-handling") !=
+      "install-only-from-store") {
     return true;
   }
   // No allowed install sites specified, disallow by default.

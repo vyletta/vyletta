@@ -388,24 +388,6 @@ void InstalledLoader::RecordExtensionsMetrics() {
       UMA_HISTOGRAM_ENUMERATION(
           "Extensions.ExtensionLocation", location, Manifest::NUM_LOCATIONS);
 
-    if (!ManifestURL::UpdatesFromGallery(extension)) {
-      UMA_HISTOGRAM_ENUMERATION(
-          "Extensions.NonWebstoreLocation", location, Manifest::NUM_LOCATIONS);
-
-      // Check for inconsistencies if the extension was supposedly installed
-      // from the webstore.
-      enum {
-        BAD_UPDATE_URL = 0,
-        // This value was a mistake. Turns out sideloaded extensions can
-        // have the from_webstore bit if they update from the webstore.
-        DEPRECATED_IS_EXTERNAL = 1,
-      };
-      if (extension->from_webstore()) {
-        UMA_HISTOGRAM_ENUMERATION(
-            "Extensions.FromWebstoreInconsistency", BAD_UPDATE_URL, 2);
-      }
-    }
-
     if (Manifest::IsExternalLocation(location)) {
       // See loop below for DISABLED.
       if (ManifestURL::UpdatesFromGallery(extension)) {

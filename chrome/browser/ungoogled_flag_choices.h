@@ -9,9 +9,9 @@ const FeatureEntry::Choice kExtensionHandlingChoices[] = {
     {"Download as regular file",
      "extension-mime-request-handling",
      "download-as-regular-file"},
-    {"Always prompt for install",
+    {"Install only from store",
      "extension-mime-request-handling",
-     "always-prompt-for-install"},
+     "install-only-from-store"},
 };
 const FeatureEntry::Choice kShowAvatarButtonChoices[] = {
     {flags_ui::kGenericExperimentChoiceDefault, "", ""},

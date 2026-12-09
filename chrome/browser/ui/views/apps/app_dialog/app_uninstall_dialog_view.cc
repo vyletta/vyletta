@@ -275,12 +275,7 @@ void AppUninstallDialogView::InitializeViewForExtension(
           app_id);
   DCHECK(extension);
 
-  if (extensions::ManifestURL::UpdatesFromGallery(extension)) {
-    auto report_abuse_checkbox = std::make_unique<views::Checkbox>(
-        l10n_util::GetStringUTF16(IDS_EXTENSION_PROMPT_UNINSTALL_REPORT_ABUSE));
-    report_abuse_checkbox->SetMultiLine(true);
-    report_abuse_checkbox_ = AddChildView(std::move(report_abuse_checkbox));
-  } else if (extension->from_bookmark()) {
+  if (extension->from_bookmark()) {
     InitializeCheckbox(extensions::AppLaunchInfo::GetFullLaunchURL(extension));
   }
 }

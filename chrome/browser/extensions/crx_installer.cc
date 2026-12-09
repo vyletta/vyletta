@@ -452,18 +452,6 @@ base::Optional<CrxInstallError> CrxInstaller::AllowInstall(
     // an internal mechanism like sync, external_extensions, or default apps.
     // In that case, we don't want to enforce things like the install origin.
     if (!is_gallery_install() && client_) {
-      // For apps with a gallery update URL, require that they be installed
-      // from the gallery.
-      // TODO(erikkay) Apply this rule for paid extensions and themes as well.
-      if (ManifestURL::UpdatesFromGallery(extension)) {
-        return CrxInstallError(
-            CrxInstallErrorType::OTHER,
-            CrxInstallErrorDetail::NOT_INSTALLED_FROM_GALLERY,
-            l10n_util::GetStringFUTF16(
-                IDS_EXTENSION_INSTALL_GALLERY_ONLY,
-                l10n_util::GetStringUTF16(IDS_EXTENSION_WEB_STORE_TITLE)));
-      }
-
       // For self-hosted apps, verify that the entire extent is on the same
       // host (or a subdomain of the host) the download happened from.  There's
       // no way for us to verify that the app controls any other hosts.

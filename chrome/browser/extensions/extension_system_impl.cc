@@ -84,10 +84,6 @@ namespace {
 UninstallPingSender::FilterResult ShouldSendUninstallPing(
     const Extension* extension,
     UninstallReason reason) {
-  if (extension && (extension->from_webstore() ||
-                    ManifestURL::UpdatesFromGallery(extension))) {
-    return UninstallPingSender::SEND_PING;
-  }
   return UninstallPingSender::DO_NOT_SEND_PING;
 }
 
