@@ -318,10 +318,10 @@ void AudioWorkletProcessor::CopyPortToArrayBuffers(
     unsigned number_of_channels = audio_bus ? audio_bus->NumberOfChannels() : 0;
     for (uint32_t channel_index = 0; channel_index < number_of_channels;
          ++channel_index) {
-      const v8::ArrayBuffer::Contents& contents =
-          array_buffers[bus_index][channel_index].NewLocal(isolate)
-              ->GetContents();
-      memcpy(contents.Data(), audio_bus->Channel(channel_index)->Data(),
+      auto backing_store = array_buffers[bus_index][channel_index]
+                               .NewLocal(isolate)
+                               ->GetBackingStore();
+      memcpy(backing_store->Data(), audio_bus->Channel(channel_index)->Data(),
              bus_length * sizeof(float));
     }
   }
@@ -337,16 +337,16 @@ void AudioWorkletProcessor::CopyArrayBuffersToPort(
     const scoped_refptr<AudioBus>& audio_bus = audio_port[bus_index];
     for (uint32_t channel_index = 0;
          channel_index < audio_bus->NumberOfChannels(); ++channel_index) {
-      const v8::ArrayBuffer::Contents& contents =
-          array_buffers[bus_index][channel_index].NewLocal(isolate)
-              ->GetContents();
+      auto backing_store = array_buffers[bus_index][channel_index]
+                               .NewLocal(isolate)
+                               ->GetBackingStore();
       const size_t bus_length = audio_bus->length() * sizeof(float);
 
       // An ArrayBuffer might be transferred. So we need to check the byte
       // length and silence the output buffer if needed.
-      if (contents.ByteLength() == bus_length) {
+      if (backing_store->ByteLength() == bus_length) {
         memcpy(audio_bus->Channel(channel_index)->MutableData(),
-               contents.Data(), bus_length);
+               backing_store->Data(), bus_length);
       } else {
         memset(audio_bus->Channel(channel_index)->MutableData(), 0, bus_length);
       }
@@ -360,10 +360,10 @@ void AudioWorkletProcessor::ZeroArrayBuffers(
   for (uint32_t bus_index = 0; bus_index < array_buffers.size(); ++bus_index) {
     for (uint32_t channel_index = 0;
          channel_index < array_buffers[bus_index].size(); ++channel_index) {
-      const v8::ArrayBuffer::Contents& contents =
-          array_buffers[bus_index][channel_index].NewLocal(isolate)
-              ->GetContents();
-      memset(contents.Data(), 0, contents.ByteLength());
+      auto backing_store = array_buffers[bus_index][channel_index]
+                               .NewLocal(isolate)
+                               ->GetBackingStore();
+      memset(backing_store->Data(), 0, backing_store->ByteLength());
     }
   }
 }
@@ -491,7 +491,7 @@ bool AudioWorkletProcessor::CopyParamValueMapToObject(
     // The Float32Array is either 1 or 128 frames, but it always should be
     // less than equal to the size of the given AudioFloatArray.
     DCHECK_LE(float32_array->Length(), param_array->size());
-    memcpy(float32_array->Buffer()->GetContents().Data(), param_array->Data(),
+    memcpy(float32_array->Buffer()->GetBackingStore()->Data(), param_array->Data(),
            float32_array->Length() * sizeof(float));
   }
 

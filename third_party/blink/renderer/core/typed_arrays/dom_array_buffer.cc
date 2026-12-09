@@ -104,8 +104,6 @@ v8::Local<v8::Value> DOMArrayBuffer::Wrap(
   {
     v8::Context::Scope context_scope(creation_context->CreationContext());
     wrapper = v8::ArrayBuffer::New(isolate, Content()->BackingStore());
-
-    wrapper->Externalize(Content()->BackingStore());
   }
 
   return AssociateWithWrapper(isolate, wrapper_type_info, wrapper);

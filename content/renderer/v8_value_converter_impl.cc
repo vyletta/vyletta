@@ -340,7 +340,7 @@ v8::Local<v8::Value> V8ValueConverterImpl::ToArrayBuffer(
   DCHECK(creation_context->CreationContext() == isolate->GetCurrentContext());
   v8::Local<v8::ArrayBuffer> buffer =
       v8::ArrayBuffer::New(isolate, value->GetBlob().size());
-  memcpy(buffer->GetContents().Data(), value->GetBlob().data(),
+  memcpy(buffer->GetBackingStore()->Data(), value->GetBlob().data(),
          value->GetBlob().size());
   return buffer;
 }
@@ -496,9 +496,9 @@ std::unique_ptr<base::Value> V8ValueConverterImpl::FromV8ArrayBuffer(
   }
 
   if (val->IsArrayBuffer()) {
-    auto contents = val.As<v8::ArrayBuffer>()->GetContents();
+    auto backing_store = val.As<v8::ArrayBuffer>()->GetBackingStore();
     return base::Value::CreateWithCopiedBuffer(
-        static_cast<const char*>(contents.Data()), contents.ByteLength());
+        static_cast<const char*>(backing_store->Data()), backing_store->ByteLength());
   } else if (val->IsArrayBufferView()) {
     v8::Local<v8::ArrayBufferView> view = val.As<v8::ArrayBufferView>();
     size_t byte_length = view->ByteLength();
