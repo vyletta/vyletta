@@ -17,7 +17,7 @@
 namespace version_info {
 
 std::string GetProductNameAndVersionForUserAgent() {
-  return "Chrome/" + GetVersionNumber();
+  return "Chrome/160.0.0.0 Vyletta/" + GetVersionNumber();
 }
 
 std::string GetProductName() {
