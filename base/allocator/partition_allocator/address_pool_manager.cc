@@ -27,19 +27,10 @@ namespace internal {
 namespace {
 
 void DecommitPages(void* address, size_t size) {
-#if defined(OS_APPLE)
-  // MAP_FIXED replaces an existing mapping with a new one, when the address is
-  // already part of a mapping. Since newly-created mappings are guaranteed to
-  // be zero-filled, this has the desired effect. It is only required on macOS,
-  // as on other operating systems, |DecommitSystemPages()| provides the same
-  // behavior.
-  void* ptr = mmap(address, size, PROT_NONE,
-                   MAP_FIXED | MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
-  PA_CHECK(ptr == address);
-#else
-  SetSystemPagesAccess(address, size, PageInaccessible);
-  DecommitSystemPages(address, size);
-#endif
+  // Callers rely on the pages being zero-initialized when recommitting them.
+  // |DecommitSystemPages| doesn't guarantee this on all operating systems, in
+  // particular on macOS, but |DecommitAndZeroSystemPages| does.
+  DecommitAndZeroSystemPages(address, size);
 }
 
 bool WARN_UNUSED_RESULT CommitPages(void* address, size_t size) {

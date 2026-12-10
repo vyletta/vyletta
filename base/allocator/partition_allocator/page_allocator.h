@@ -112,6 +112,17 @@ BASE_EXPORT void SetSystemPagesAccess(
 // systems due to a perf regression. Tracked at http://crbug.com/766882.
 BASE_EXPORT void DecommitSystemPages(void* address, size_t length);
 
+// Decommit one or more system pages starting at |address| and continuing for
+// |length| bytes. |address| and |length| must be aligned to a system page
+// boundary.
+//
+// In contrast to |DecommitSystemPages|, this API guarantees that the pages are
+// zeroed and will always mark the region as inaccessible (the equivalent of
+// setting them to PageInaccessible).
+//
+// This API will crash if the operation cannot be performed.
+BASE_EXPORT void DecommitAndZeroSystemPages(void* address, size_t length);
+
 // Recommit one or more system pages, starting at |address| and continuing for
 // |length| bytes with the given |page_accessibility|. |length| must be a
 // multiple of |SystemPageSize()|.

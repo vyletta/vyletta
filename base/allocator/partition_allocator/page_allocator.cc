@@ -219,6 +219,12 @@ void DecommitSystemPages(void* address, size_t length) {
   DecommitSystemPagesInternal(address, length);
 }
 
+void DecommitAndZeroSystemPages(void* address, size_t length) {
+  PA_DCHECK(!(reinterpret_cast<uintptr_t>(address) & SystemPageOffsetMask()));
+  PA_DCHECK(!(length & SystemPageOffsetMask()));
+  DecommitAndZeroSystemPagesInternal(address, length);
+}
+
 bool RecommitSystemPages(void* address,
                          size_t length,
                          PageAccessibilityConfiguration accessibility) {

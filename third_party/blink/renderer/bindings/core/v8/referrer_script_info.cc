@@ -26,10 +26,17 @@ enum HostDefinedOptionsIndex : size_t {
 
 ReferrerScriptInfo ReferrerScriptInfo::FromV8HostDefinedOptions(
     v8::Local<v8::Context> context,
-    v8::Local<v8::PrimitiveArray> host_defined_options) {
-  if (host_defined_options.IsEmpty() || !host_defined_options->Length()) {
+    v8::Local<v8::Data> raw_host_defined_options) {
+  if (raw_host_defined_options.IsEmpty() ||
+      !raw_host_defined_options->IsFixedArray()) {
     return ReferrerScriptInfo();
   }
+  v8::Local<v8::PrimitiveArray> host_defined_options =
+      v8::Local<v8::PrimitiveArray>::Cast(raw_host_defined_options);
+  if (!host_defined_options->Length()) {
+    return ReferrerScriptInfo();
+  }
+
 
   v8::Isolate* isolate = context->GetIsolate();
   v8::Local<v8::Primitive> base_url_value =

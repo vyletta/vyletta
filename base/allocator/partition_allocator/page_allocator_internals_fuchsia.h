@@ -191,6 +191,15 @@ void DecommitSystemPagesInternal(void* address, size_t length) {
   SetSystemPagesAccessInternal(address, length, PageInaccessible);
 }
 
+void DecommitAndZeroSystemPagesInternal(void* address, size_t length) {
+  SetSystemPagesAccess(address, length, PageInaccessible);
+
+  // TODO(https://crbug.com/1022062): this implementation will likely no longer
+  // be appropriate once DiscardSystemPagesInternal() migrates to a "lazy"
+  // discardable API.
+  DiscardSystemPagesInternal(address, length);
+}
+
 bool RecommitSystemPagesInternal(void* address,
                                  size_t length,
                                  PageAccessibilityConfiguration accessibility) {
