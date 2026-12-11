@@ -27,6 +27,8 @@ export class AppearanceBrowserProxy {
   useSystemTheme() {}
 
   // </if>
+  
+  setThemeColor(r, g, b) {}
 
   /**
    * @param {string} url The url of which to check validity.
@@ -70,6 +72,11 @@ export class AppearanceBrowserProxyImpl {
   }
 
   // </if>
+  
+  /** @override */
+  setThemeColor(r, g, b) {
+	chrome.send('setThemeColor', [r, g, b]);
+  }
 
   /** @override */
   validateStartupPage(url) {

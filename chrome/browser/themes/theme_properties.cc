@@ -35,7 +35,8 @@ constexpr char kTilingRepeatY[] = "repeat-y";
 constexpr char kTilingRepeat[] = "repeat";
 
 SkColor GetLightModeColor(int id) {
-#if defined(OS_WIN)
+//#if defined(OS_WIN)
+#if 0
   const SkColor kDefaultColorNTPBackground =
       color_utils::GetSysSkColor(COLOR_WINDOW);
   const SkColor kDefaultColorNTPText =
