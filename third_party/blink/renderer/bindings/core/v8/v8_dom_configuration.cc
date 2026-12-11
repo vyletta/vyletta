@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (C) 2012 Google Inc. All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -489,7 +489,7 @@ void InstallMethodInternal(v8::Isolate* isolate,
     v8::Local<v8::FunctionTemplate> function_template =
         v8::FunctionTemplate::New(
             isolate, callback, v8::Local<v8::Value>(), signature, method.length,
-            v8::ConstructorBehavior::kAllow, side_effect_type, v8_c_function);
+            v8::ConstructorBehavior::kThrow, side_effect_type, v8_c_function);
     function_template->RemovePrototype();
     function_template->SetAcceptAnyReceiver(
         method.access_check_configuration ==
@@ -514,7 +514,7 @@ void InstallMethodInternal(v8::Isolate* isolate,
     v8::Local<v8::FunctionTemplate> function_template =
         v8::FunctionTemplate::New(isolate, callback, v8::Local<v8::Value>(),
                                   v8::Local<v8::Signature>(), method.length,
-                                  v8::ConstructorBehavior::kAllow,
+                                  v8::ConstructorBehavior::kThrow,
                                   side_effect_type);
     function_template->RemovePrototype();
     // Similarly, there is no need to do an access check for static methods, as
@@ -558,7 +558,7 @@ void InstallMethodInternal(
     v8::Local<v8::FunctionTemplate> function_template =
         v8::FunctionTemplate::New(
             isolate, callback, v8::Local<v8::Value>(), signature, config.length,
-            v8::ConstructorBehavior::kAllow, side_effect_type);
+            v8::ConstructorBehavior::kThrow, side_effect_type);
     function_template->RemovePrototype();
     function_template->SetAcceptAnyReceiver(
         config.access_check_configuration ==
@@ -590,7 +590,7 @@ void InstallMethodInternal(
     v8::Local<v8::FunctionTemplate> function_template =
         v8::FunctionTemplate::New(isolate, callback, v8::Local<v8::Value>(),
                                   v8::Local<v8::Signature>(), config.length,
-                                  v8::ConstructorBehavior::kAllow,
+                                  v8::ConstructorBehavior::kThrow,
                                   side_effect_type);
     function_template->RemovePrototype();
     v8::Local<v8::Function> function =
