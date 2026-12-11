@@ -1678,7 +1678,8 @@ void ThreadState::CollectAllGarbageForTesting(BlinkGC::StackState stack_state) {
   size_t previous_live_objects = 0;
   for (int i = 0; i < 5; ++i) {
     if (isolate_) {
-      unified_heap_controller()->GarbageCollectionForTesting(
+      isolate_->RequestGarbageCollectionForTesting(
+          v8::Isolate::kFullGarbageCollection,
           stack_state == BlinkGC::kNoHeapPointersOnStack
               ? v8::EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers
               : v8::EmbedderHeapTracer::EmbedderStackState::

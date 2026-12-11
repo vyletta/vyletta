@@ -29,11 +29,11 @@
                          optional GPUSize64 offset = 0,
                          optional GPUSize64 size = 0);
 
-    [NoAllocDirectCall] void draw(GPUSize32 vertexCount,
+    void draw(GPUSize32 vertexCount,
                                   optional GPUSize32 instanceCount = 1,
                                   optional GPUSize32 firstVertex = 0,
                                   optional GPUSize32 firstInstance = 0);
-    [NoAllocDirectCall] void drawIndexed(GPUSize32 indexCount,
+    void drawIndexed(GPUSize32 indexCount,
                                          optional GPUSize32 instanceCount = 1,
                                          optional GPUSize32 firstIndex = 0,
                                          optional GPUSignedOffset32 baseVertex = 0,

@@ -164,16 +164,33 @@ Vector<ModuleRequest> ModuleRecord::ModuleRequests(
     return Vector<ModuleRequest>();
 
   Vector<ModuleRequest> requests;
-  int length = record->GetModuleRequestsLength();
+  v8::Local<v8::FixedArray> v8_module_requests = record->GetModuleRequests();
+  int length = v8_module_requests->Length();
   requests.ReserveInitialCapacity(length);
+  bool needs_text_position =
+      !WTF::IsMainThread() ||
+      probe::ToCoreProbeSink(ExecutionContext::From(script_state))
+          ->HasDevToolsSessions();
 
   for (int i = 0; i < length; ++i) {
-    v8::Local<v8::String> v8_name = record->GetModuleRequest(i);
-    v8::Location v8_loc = record->GetModuleRequestLocation(i);
-    TextPosition position(
-        OrdinalNumber::FromZeroBasedInt(v8_loc.GetLineNumber()),
-        OrdinalNumber::FromZeroBasedInt(v8_loc.GetColumnNumber()));
-    requests.emplace_back(ToCoreString(v8_name), position);
+    v8::Local<v8::ModuleRequest> v8_module_request =
+        v8_module_requests->Get(script_state->GetContext(), i)
+            .As<v8::ModuleRequest>();
+    v8::Local<v8::String> v8_specifier = v8_module_request->GetSpecifier();
+    TextPosition position = TextPosition::MinimumPosition();
+    if (needs_text_position) {
+      // The source position is only used by DevTools for module requests and
+      // only visible if devtools is open when the request is initiated.
+      // Calculating the source position is not free and V8 has to initialize
+      // the line end information for the complete module, thus we try to
+      // avoid this additional work here if DevTools is closed.
+      int source_offset = v8_module_request->GetSourceOffset();
+      v8::Location v8_loc = record->SourceOffsetToLocation(source_offset);
+      position = TextPosition(
+          OrdinalNumber::FromZeroBasedInt(v8_loc.GetLineNumber()),
+          OrdinalNumber::FromZeroBasedInt(v8_loc.GetColumnNumber()));
+    }
+    requests.emplace_back(ToCoreString(v8_specifier), position);
   }
   return requests;
 }
@@ -186,6 +203,7 @@ v8::Local<v8::Value> ModuleRecord::V8Namespace(v8::Local<v8::Module> record) {
 v8::MaybeLocal<v8::Module> ModuleRecord::ResolveModuleCallback(
     v8::Local<v8::Context> context,
     v8::Local<v8::String> specifier,
+    v8::Local<v8::FixedArray> import_assertions,
     v8::Local<v8::Module> referrer) {
   v8::Isolate* isolate = context->GetIsolate();
   Modulator* modulator = Modulator::From(ScriptState::From(context));
