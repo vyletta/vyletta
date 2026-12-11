@@ -693,6 +693,7 @@ core_dictionary_idl_files =
                     "frame/scroll_options.idl",
                     "frame/scroll_to_options.idl",
                     "frame/window_post_message_options.idl",
+                    "frame/structured_serialize_options.idl",
                     "fullscreen/fullscreen_options.idl",
                     "geometry/dom_matrix_2d_init.idl",
                     "geometry/dom_matrix_init.idl",

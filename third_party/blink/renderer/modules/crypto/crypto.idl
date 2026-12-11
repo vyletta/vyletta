@@ -32,6 +32,7 @@
     Exposed=(Window,Worker)
 ] interface Crypto {
     [RaisesException, MeasureAs=CryptoGetRandomValues] ArrayBufferView getRandomValues(ArrayBufferView array);
+    DOMString randomUUID();
 
     [SecureContext] readonly attribute SubtleCrypto subtle;
 };

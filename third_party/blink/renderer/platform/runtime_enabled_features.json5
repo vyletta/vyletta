@@ -627,10 +627,6 @@
     // removed after M87.
     {
       name: "CustomElementsV0",
-      origin_trial_feature_name: "WebComponentsV0",
-      origin_trial_type: "deprecation",
-      origin_trial_allows_insecure: true,
-      status: "test",
     },
     {
       name: "CustomStatePseudoClass",
@@ -916,10 +912,6 @@
     // removed after M87.
     {
       name: "HTMLImports",
-      origin_trial_feature_name: "WebComponentsV0",
-      origin_trial_type: "deprecation",
-      origin_trial_allows_insecure: true,
-      status: "test",
     },
     {
       name: "IDBObserver",
@@ -935,8 +927,6 @@
     },
     {
       name: "IdleDetection",
-      origin_trial_feature_name: "IdleDetection",
-      status: "experimental",
     },
     {
       name: "IgnoreCrossOriginWindowWhenNamedAccessOnWindow",
@@ -952,7 +942,7 @@
     },
     {
       name: "ImportMaps",
-      implied_by: ["ExperimentalProductivityFeatures"],
+      status: "stable",
     },
     {
       name: "InertAttribute",
@@ -1759,10 +1749,6 @@
     // removed after M87.
     {
       name: "ShadowDOMV0",
-      origin_trial_feature_name: "WebComponentsV0",
-      origin_trial_type: "deprecation",
-      origin_trial_allows_insecure: true,
-      status: "test",
     },
       {
       name: "SharedArrayBuffer",
@@ -2000,13 +1986,11 @@
     },
     {
       name: "WebAssemblySimd",
-      origin_trial_feature_name: "WebAssemblySimd",
-      status: "experimental",
+      status: "stable",
     },
     {
       name: "WebAssemblyThreads",
-      origin_trial_feature_name: "WebAssemblyThreads",
-      status: "experimental",
+      status: "stable",
     },
     // WebAuth is disabled on Android versions prior to N (7.0) due to lack of
     // supporting APIs, see runtime_features.cc.

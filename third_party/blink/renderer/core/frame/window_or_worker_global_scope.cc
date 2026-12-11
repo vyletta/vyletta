@@ -251,4 +251,48 @@ bool WindowOrWorkerGlobalScope::crossOriginIsolated(
   return execution_context.CrossOriginIsolatedCapability();
 }
 
+ScriptValue WindowOrWorkerGlobalScope::structuredClone(
+    ScriptState* script_state,
+    EventTarget& event_target,
+    const ScriptValue& message,
+    const StructuredSerializeOptions* options,
+    ExceptionState& exception_state) {
+  ScriptState::Scope scope(script_state);
+  v8::Isolate* isolate = script_state->GetIsolate();
+
+  Transferables transferables;
+  if (options && options->hasTransfer()) {
+    if (!SerializedScriptValue::ExtractTransferables(
+            isolate, options->transfer(), transferables, exception_state)) {
+      return ScriptValue();
+    }
+  }
+
+  SerializedScriptValue::SerializeOptions serialize_options;
+  serialize_options.transferables = &transferables;
+  scoped_refptr<SerializedScriptValue> serialized =
+      SerializedScriptValue::Serialize(isolate, message.V8Value(),
+                                       serialize_options, exception_state);
+  if (exception_state.HadException())
+    return ScriptValue();
+
+  auto ports = MessagePort::DisentanglePorts(
+      ExecutionContext::From(script_state), transferables.message_ports,
+      exception_state);
+  if (exception_state.HadException())
+    return ScriptValue();
+
+  UnpackedSerializedScriptValue* unpacked =
+      SerializedScriptValue::Unpack(std::move(serialized));
+  DCHECK(unpacked);
+
+  SerializedScriptValue::DeserializeOptions deserialize_options;
+  deserialize_options.message_ports =
+      MessagePort::EntanglePorts(*ExecutionContext::From(script_state),
+                                 std::move(ports));
+
+  return ScriptValue(
+      isolate, unpacked->Deserialize(isolate, deserialize_options));
+}
+
 }  // namespace blink

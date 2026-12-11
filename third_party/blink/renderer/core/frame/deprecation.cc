@@ -390,36 +390,6 @@ DeprecationInfo GetDeprecationInfo(WebFeature feature) {
           "https://www.chromestatus.com/feature/5735596811091968 for more "
           "details."};
 
-#define kWebComponentsV0DeprecationPost                \
-  "https://developers.google.com/web/updates/2019/07/" \
-  "web-components-time-to-upgrade"
-
-    case WebFeature::kHTMLImports:
-      return {"HTMLImports", kM80,
-              ReplacedWillBeRemoved(
-                  "HTML Imports", "ES modules", kM80,
-                  "5144752345317376 and " kWebComponentsV0DeprecationPost)};
-
-    case WebFeature::kElementCreateShadowRoot:
-      return {"ElementCreateShadowRoot", kM80,
-              ReplacedWillBeRemoved(
-                  "Element.createShadowRoot", "Element.attachShadow", kM80,
-                  "4507242028072960 and " kWebComponentsV0DeprecationPost)};
-
-    case WebFeature::kDocumentRegisterElement:
-      return {
-          "DocumentRegisterElement", kM80,
-          ReplacedWillBeRemoved(
-              "document.registerElement", "window.customElements.define", kM80,
-              "4642138092470272 and " kWebComponentsV0DeprecationPost)};
-    case WebFeature::kCSSSelectorPseudoUnresolved:
-      return {"CSSSelectorPseudoUnresolved", kM80,
-              ReplacedWillBeRemoved(
-                  ":unresolved pseudo selector", ":not(:defined)", kM80,
-                  "4642138092470272 and " kWebComponentsV0DeprecationPost)};
-
-#undef kWebComponentsV0DeprecationPost
-
     case WebFeature::kLocalCSSFileExtensionRejected:
       return {"LocalCSSFileExtensionRejected", kM64,
               String("CSS cannot be loaded from `file:` URLs unless they end "
@@ -689,33 +659,9 @@ void Deprecation::CountDeprecation(ExecutionContext* context,
   }
   deprecation->SetReported(feature);
 
-  // TODO(yoichio): We should remove these counters when v0 APIs are removed.
-  // crbug.com/946875.
-  if (feature == WebFeature::kHTMLImports &&
-      context->GetOriginTrialContext()->IsFeatureEnabled(
-          OriginTrialFeature::kHTMLImports)) {
-    context->CountUse(WebFeature::kHTMLImportsOnReverseOriginTrials);
-  } else if (feature == WebFeature::kElementCreateShadowRoot &&
-             context->GetOriginTrialContext()->IsFeatureEnabled(
-                 OriginTrialFeature::kShadowDOMV0)) {
-    context->CountUse(
-        WebFeature::kElementCreateShadowRootOnReverseOriginTrials);
-  } else if (feature == WebFeature::kDocumentRegisterElement &&
-             context->GetOriginTrialContext()->IsFeatureEnabled(
-                 OriginTrialFeature::kCustomElementsV0)) {
-    context->CountUse(
-        WebFeature::kDocumentRegisterElementOnReverseOriginTrials);
-  }
-
   // Don't count usage of WebComponentsV0 for chrome:// URLs, but still report
   // the deprecation messages.
   bool count_usage = true;
-  if (context->Url().ProtocolIs("chrome") &&
-      (feature == WebFeature::kHTMLImports ||
-       feature == WebFeature::kElementCreateShadowRoot ||
-       feature == WebFeature::kDocumentRegisterElement)) {
-    count_usage = false;
-  }
   if (count_usage)
     context->CountUse(feature);
 

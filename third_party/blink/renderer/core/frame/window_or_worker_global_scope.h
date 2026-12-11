@@ -34,6 +34,10 @@
 #define THIRD_PARTY_BLINK_RENDERER_CORE_FRAME_WINDOW_OR_WORKER_GLOBAL_SCOPE_H_
 
 #include "third_party/blink/renderer/bindings/core/v8/image_bitmap_source.h"
+#include "third_party/blink/renderer/bindings/core/v8/serialization/serialized_script_value.h"
+#include "third_party/blink/renderer/bindings/core/v8/serialization/unpacked_serialized_script_value.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_structured_serialize_options.h"
+#include "third_party/blink/renderer/core/messaging/message_port.h"
 #include "third_party/blink/renderer/platform/wtf/allocator/allocator.h"
 #include "third_party/blink/renderer/platform/wtf/forward.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
@@ -43,6 +47,7 @@ namespace blink {
 class EventTarget;
 class ExceptionState;
 class ImageBitmapOptions;
+class StructuredSerializeOptions;
 class ScriptPromise;
 class ScriptState;
 class ScriptValue;
@@ -101,6 +106,12 @@ class CORE_EXPORT WindowOrWorkerGlobalScope {
                                          ExceptionState&);
 
   static bool crossOriginIsolated(const ExecutionContext&);
+
+  static ScriptValue structuredClone(ScriptState*,
+                                     EventTarget&,
+                                     const ScriptValue& message,
+                                     const StructuredSerializeOptions*,
+                                     ExceptionState&);
 };
 
 }  // namespace blink
