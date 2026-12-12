@@ -248,7 +248,7 @@ if (!{{argument.local_cpp_variable}}.IsUndefinedOrNull() && !{{argument.local_cp
 {# [ConstructorCallWith=ExecutionContext] or [CallWith=ExecutionContext] #}
 {% if method.is_constructor %}
 ExecutionContext* execution_context = ToExecutionContext(
-    info.NewTarget().As<v8::Object>()->CreationContext());
+    info.NewTarget().As<v8::Object>()->GetCreationContextChecked());
 {% elif method.is_static %}
 ExecutionContext* execution_context = ExecutionContext::ForCurrentRealm(info);
 {% else %}
@@ -258,7 +258,7 @@ ExecutionContext* execution_context = ExecutionContext::ForRelevantRealm(info);
 {% if method.is_call_with_document %}
 {# [ConstructorCallWith=Document] #}
 Document& document = *ToLocalDOMWindow(
-    info.NewTarget().As<v8::Object>()->CreationContext())->document();
+    info.NewTarget().As<v8::Object>()->GetCreationContextChecked())->document();
 {% endif %}
 {# Call #}
 {% if method.idl_type == 'void' %}
@@ -559,7 +559,7 @@ static void {{name}}(const v8::FunctionCallbackInfo<v8::Value>& info) {
   {% endif %}
   {% if 'script_state' in function_call %}
   ScriptState* script_state = ScriptState::From(
-      info.NewTarget().As<v8::Object>()->CreationContext());
+      info.NewTarget().As<v8::Object>()->GetCreationContextChecked());
   {% endif %}
 
   {{function_call | trim | indent(2)}}

@@ -35,7 +35,7 @@ def recent_mstones(mstone):
   """Returns the list of milestones considered 'recent' for the given mstone.
 
   Flag unexpiry is available only for flags that expired at recent mstones."""
-  return []
+  return [mstone - 1, mstone]
 
 
 def file_header(prog_name):

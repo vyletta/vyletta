@@ -771,7 +771,7 @@ v8::Local<v8::FunctionTemplate> {{v8_class}}Constructor::DomTemplate(
 void {{v8_class}}Constructor::NamedConstructorAttributeGetter(
     v8::Local<v8::Name> property_name,
     const v8::PropertyCallbackInfo<v8::Value>& info) {
-  v8::Local<v8::Context> creationContext = info.Holder()->CreationContext();
+  v8::Local<v8::Context> creationContext = info.Holder()->GetCreationContextChecked();
   V8PerContextData* per_context_data = V8PerContextData::From(creationContext);
   if (!per_context_data) {
     // TODO(yukishiino): Return a valid named constructor even after the context is detached

@@ -67,7 +67,7 @@ inline v8::Local<v8::Value> ToV8(CallbackFunctionBase* callback,
   // it's in the same world.
   DCHECK(!callback ||
          (&callback->GetWorld() ==
-          &ScriptState::From(creation_context->CreationContext())->World()));
+          &ScriptState::From(creation_context->GetCreationContextChecked())->World()));
   return callback ? callback->CallbackObject().As<v8::Value>()
                   : v8::Null(isolate).As<v8::Value>();
 }
@@ -82,7 +82,7 @@ inline v8::Local<v8::Value> ToV8(CallbackInterfaceBase* callback,
   // it's in the same world.
   DCHECK(!callback ||
          (&callback->GetWorld() ==
-          &ScriptState::From(creation_context->CreationContext())->World()));
+          &ScriptState::From(creation_context->GetCreationContextChecked())->World()));
   return callback ? callback->CallbackObject().As<v8::Value>()
                   : v8::Null(isolate).As<v8::Value>();
 }
@@ -263,7 +263,7 @@ inline v8::Local<v8::Value> ToV8(const Vector<std::pair<String, T>>& value,
                                  v8::Isolate* isolate) {
   v8::Local<v8::Object> object;
   {
-    v8::Context::Scope context_scope(creation_context->CreationContext());
+    v8::Context::Scope context_scope(creation_context->GetCreationContextChecked());
     object = v8::Object::New(isolate);
   }
   v8::Local<v8::Context> context = isolate->GetCurrentContext();
@@ -289,7 +289,7 @@ inline v8::Local<v8::Value> ToV8(const HeapVector<std::pair<String, T>>& value,
                                  v8::Isolate* isolate) {
   v8::Local<v8::Object> object;
   {
-    v8::Context::Scope context_scope(creation_context->CreationContext());
+    v8::Context::Scope context_scope(creation_context->GetCreationContextChecked());
     object = v8::Object::New(isolate);
   }
   v8::Local<v8::Context> context = isolate->GetCurrentContext();
@@ -318,7 +318,7 @@ inline v8::Local<v8::Array> ToV8SequenceInternal(
                            RuntimeCallStats::CounterId::kToV8SequenceInternal);
   v8::Local<v8::Array> array;
   {
-    v8::Context::Scope context_scope(creation_context->CreationContext());
+    v8::Context::Scope context_scope(creation_context->GetCreationContextChecked());
     array = v8::Array::New(isolate, SafeCast<int>(sequence.size()));
   }
   v8::Local<v8::Context> context = isolate->GetCurrentContext();

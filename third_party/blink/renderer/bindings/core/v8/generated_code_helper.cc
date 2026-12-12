@@ -29,7 +29,7 @@ void V8ConstructorAttributeGetter(
   RUNTIME_CALL_TIMER_SCOPE_DISABLED_BY_DEFAULT(
       info.GetIsolate(), "Blink_V8ConstructorAttributeGetter");
   V8PerContextData* per_context_data =
-      V8PerContextData::From(info.Holder()->CreationContext());
+      V8PerContextData::From(info.Holder()->GetCreationContextChecked());
   if (!per_context_data)
     return;
   V8SetReturnValue(info,
@@ -418,7 +418,7 @@ void CSSPropertyAttributeSet(const v8::FunctionCallbackInfo<v8::Value>& info) {
   if (exception_state.HadException()) {
     return;
   }
-  v8::Local<v8::Context> receiver_context = v8_receiver->CreationContext();
+  v8::Local<v8::Context> receiver_context = v8_receiver->GetCreationContextChecked();
   ScriptState* receiver_script_state = ScriptState::From(receiver_context);
   // TODO(andruud): AnonymousNamedSetter is not the best function.  Change the
   // function to a more appropriate one.  It's better to pass |exception_state|

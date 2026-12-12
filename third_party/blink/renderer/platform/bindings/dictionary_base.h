@@ -25,7 +25,7 @@ class PLATFORM_EXPORT DictionaryBase : public GarbageCollected<DictionaryBase> {
   v8::Local<v8::Value> CreateV8Object(
       v8::Isolate* isolate,
       v8::Local<v8::Object> creation_context) const {
-    v8::Local<v8::Context> context = creation_context->CreationContext();
+    v8::Local<v8::Context> context = creation_context->GetCreationContextChecked();
     DCHECK(!context.IsEmpty());
     v8::Local<v8::Object> v8_object;
     {

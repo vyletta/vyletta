@@ -214,12 +214,6 @@ void UnifiedHeapController::ResetHandleInNonTracingGC(
   CHECK(success);
 }
 
-bool UnifiedHeapController::IsRootForNonTracingGC(
-    const v8::TracedGlobal<v8::Value>& handle) {
-  CHECK(false) << "Blink does not use v8::TracedGlobal.";
-  return false;
-}
-
 void UnifiedHeapController::ReportBufferedAllocatedSizeIfPossible() {
   // Avoid reporting to V8 in the following conditions as that may trigger GC
   // finalizations where not allowed.

@@ -172,7 +172,7 @@ class V8WrapperInstantiationScope {
     // a new object in the context currently entered. This is wrong.
     CHECK(!creation_context.IsEmpty());
     v8::Local<v8::Context> context_for_wrapper =
-        creation_context->CreationContext();
+        creation_context->GetCreationContextChecked();
 
     // For performance, we enter the context only if the currently running
     // context is different from the context that we are about to enter.

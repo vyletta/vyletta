@@ -163,7 +163,6 @@ class GC_PLUGIN_IGNORE(
   // v8::EmbedderHeapTracer::TracedGlobalHandleVisitor override.
   void VisitTracedReference(
       const v8::TracedReference<v8::Value>& value) override;
-  void VisitTracedGlobalHandle(const v8::TracedGlobal<v8::Value>&) override;
 
   // Visitor overrides.
   void VisitRoot(const void*, TraceDescriptor, const base::Location&) final;
@@ -480,11 +479,6 @@ void V8EmbedderGraphBuilder::VisitTracedReference(
       class_id != WrapperTypeInfo::kObjectClassId)
     return;
   VisitPersistentHandleInternal(value.As<v8::Object>().Get(isolate_), class_id);
-}
-
-void V8EmbedderGraphBuilder::VisitTracedGlobalHandle(
-    const v8::TracedGlobal<v8::Value>&) {
-  CHECK(false) << "Blink does not use v8::TracedGlobal.";
 }
 
 void V8EmbedderGraphBuilder::VisitPersistentHandle(

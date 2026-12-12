@@ -67,7 +67,7 @@ void DoInstallAttribute(
       object_template->SetNativeDataProperty(
           name, attribute.getter, attribute.setter, v8::Local<v8::Value>(),
           static_cast<v8::PropertyAttribute>(attribute.attribute),
-          v8::Local<v8::AccessorSignature>(), v8::AccessControl::DEFAULT,
+          v8::AccessControl::DEFAULT,
           getter_side_effect_type);
       break;
     case V8DOMConfiguration::kReplaceWithDataProperty:
@@ -740,13 +740,13 @@ void V8DOMConfiguration::InstallConstants(
     interface_template->SetNativeDataProperty(
         name, constants[i].getter, nullptr, v8::Local<v8::Value>(),
         static_cast<v8::PropertyAttribute>(v8::ReadOnly | v8::DontDelete),
-        v8::Local<v8::AccessorSignature>(), v8::DEFAULT,
+        v8::DEFAULT,
         v8::SideEffectType::kHasNoSideEffect,
         v8::SideEffectType::kHasSideEffect);
     prototype_template->SetNativeDataProperty(
         name, constants[i].getter, nullptr, v8::Local<v8::Value>(),
         static_cast<v8::PropertyAttribute>(v8::ReadOnly | v8::DontDelete),
-        v8::Local<v8::AccessorSignature>(), v8::DEFAULT,
+        v8::DEFAULT,
         v8::SideEffectType::kHasNoSideEffect,
         v8::SideEffectType::kHasSideEffect);
   }
