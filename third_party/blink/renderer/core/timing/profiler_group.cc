@@ -90,7 +90,7 @@ Profiler* ProfilerGroup::CreateProfiler(ScriptState* script_state,
                                       : v8::CpuProfilingOptions::kNoSampleLimit,
                                   static_cast<int>(sample_interval_us));
 
-  cpu_profiler_->StartProfiling(V8String(isolate_, profiler_id), options);
+  cpu_profiler_->StartProfiling(V8String(isolate_, profiler_id), std::move(options));
 
   // Limit non-crossorigin script frames to the origin that started the
   // profiler.

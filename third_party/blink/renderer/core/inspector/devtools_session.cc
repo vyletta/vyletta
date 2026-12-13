@@ -155,7 +155,8 @@ void DevToolsSession::ConnectToV8(v8_inspector::V8Inspector* inspector,
   const auto& cbor = v8_session_state_cbor_.Get();
   v8_session_ =
       inspector->connect(context_group_id, this,
-                         v8_inspector::StringView(cbor.data(), cbor.size()));
+                         v8_inspector::StringView(cbor.data(), cbor.size()),
+                         v8_inspector::V8Inspector::kFullyTrusted);
 }
 
 bool DevToolsSession::IsDetached() {

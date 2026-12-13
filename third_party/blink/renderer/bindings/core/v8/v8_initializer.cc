@@ -96,8 +96,8 @@ static void ReportFatalErrorInMainThread(const char* location,
   LOG(FATAL);
 }
 
-static void ReportOOMErrorInMainThread(const char* location, bool is_js_heap) {
-  DVLOG(1) << "V8 " << (is_js_heap ? "javascript" : "process") << " OOM: ("
+static void ReportOOMErrorInMainThread(const char* location, const v8::OOMDetails& details) {
+  DVLOG(1) << "V8 " << (details.is_heap_oom ? "javascript" : "process") << " OOM: ("
            << location << ").";
   OOM_CRASH(0);
 }

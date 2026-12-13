@@ -240,69 +240,6 @@ RawResource* GetRawResource(ScriptState* script_state,
   return ToRawResource(resource);
 }
 
-class WasmStreamingClient : public v8::WasmStreaming::Client {
- public:
-  WasmStreamingClient(const String& response_url,
-                      const base::Time& response_time)
-      : response_url_(response_url.IsolatedCopy()),
-        response_time_(response_time) {}
-
-  void OnModuleCompiled(v8::CompiledWasmModule compiled_module) override {
-    TRACE_EVENT_INSTANT1(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
-                         "v8.wasm.compiledModule", TRACE_EVENT_SCOPE_THREAD,
-                         "url", response_url_.Utf8());
-
-    v8::MemorySpan<const uint8_t> wire_bytes =
-        compiled_module.GetWireBytesRef();
-    // Our heuristic for whether it's worthwhile to cache is that the module
-    // was fully compiled and the size is such that loading from the cache will
-    // improve startup time. Use wire bytes size since it should be correlated
-    // with module size.
-    // TODO(bbudge) This is set very low to compare performance of caching with
-    // baseline compilation. Adjust this test once we know which sizes benefit.
-    const size_t kWireBytesSizeThresholdBytes = 1UL << 10;  // 1 KB.
-    if (wire_bytes.size() < kWireBytesSizeThresholdBytes)
-      return;
-
-    v8::OwnedBuffer serialized_module = compiled_module.Serialize();
-    // V8 might not be able to serialize the module.
-    if (serialized_module.size == 0)
-      return;
-
-    TRACE_EVENT_INSTANT1(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
-                         "v8.wasm.cachedModule", TRACE_EVENT_SCOPE_THREAD,
-                         "producedCacheSize", serialized_module.size);
-
-    // The resources needed for caching may have been GC'ed, but we should still
-    // save the compiled module. Use the platform API directly.
-    scoped_refptr<CachedMetadata> cached_metadata = CachedMetadata::Create(
-        kWasmModuleTag,
-        reinterpret_cast<const uint8_t*>(serialized_module.buffer.get()),
-        serialized_module.size);
-
-    base::span<const uint8_t> serialized_data =
-        cached_metadata->SerializedData();
-    // Make sure the data could be copied.
-    if (serialized_data.size() < serialized_module.size)
-      return;
-
-    Platform::Current()->CacheMetadata(
-        mojom::CodeCacheType::kWebAssembly, KURL(response_url_), response_time_,
-        serialized_data.data(), serialized_data.size());
-  }
-
-  void SetBuffer(scoped_refptr<CachedMetadata> cached_module) {
-    cached_module_ = cached_module;
-  }
-
- private:
-  String response_url_;
-  base::Time response_time_;
-  scoped_refptr<CachedMetadata> cached_module_;
-
-  DISALLOW_COPY_AND_ASSIGN(WasmStreamingClient);
-};
-
 void StreamFromResponseCallback(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
   TRACE_EVENT_INSTANT0(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
@@ -366,9 +303,6 @@ void StreamFromResponseCallback(
   if (resource) {
     SingleCachedMetadataHandler* cache_handler = resource->ScriptCacheHandler();
     if (cache_handler) {
-      auto client = std::make_shared<WasmStreamingClient>(
-          url, resource->GetResponse().ResponseTime());
-      streaming->SetClient(client);
       scoped_refptr<CachedMetadata> cached_module =
           cache_handler->GetCachedMetadata(kWasmModuleTag);
       if (cached_module) {
@@ -379,12 +313,7 @@ void StreamFromResponseCallback(
         bool is_valid = streaming->SetCompiledModuleBytes(
             reinterpret_cast<const uint8_t*>(cached_module->Data()),
             cached_module->size());
-        if (is_valid) {
-          // Keep the buffer alive until V8 is ready to deserialize it.
-          // TODO(bbudge) V8 should notify us if deserialization fails, so we
-          // can release the data and reset the cache.
-          client->SetBuffer(cached_module);
-        } else {
+        if (!is_valid) {
           TRACE_EVENT_INSTANT0(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
                                "v8.wasm.moduleCacheInvalid",
                                TRACE_EVENT_SCOPE_THREAD);

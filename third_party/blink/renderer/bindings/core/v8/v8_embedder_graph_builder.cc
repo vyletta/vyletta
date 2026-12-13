@@ -436,7 +436,6 @@ V8EmbedderGraphBuilder::~V8EmbedderGraphBuilder() {
 }
 
 void V8EmbedderGraphBuilder::BuildEmbedderGraph() {
-  isolate_->VisitHandlesWithClassIds(this);
   v8::EmbedderHeapTracer* const tracer = static_cast<v8::EmbedderHeapTracer*>(
       ThreadState::Current()->unified_heap_controller());
   tracer->IterateTracedGlobalHandles(this);
